@@ -17,8 +17,6 @@ import {
   Moon,
   Sun,
   Wind,
-  Check,
-  X,
   Mars,
   Venus,
 } from 'lucide-react';
@@ -178,8 +176,8 @@ export default function FreeKundliPage() {
               Full name
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                <User className="w-4 h-4 text-slate-500" />
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <User className="w-4 h-4 text-slate-400" />
               </div>
               <input
                 type="text"
@@ -195,7 +193,7 @@ export default function FreeKundliPage() {
                   }
                 }}
                 placeholder="Enter your full name"
-                className={`w-full pl-10 pr-10 py-3 rounded-xl border bg-surface/80 text-soft inter text-sm font-light placeholder-slate-600/60 focus:outline-none focus:border-gold-strong transition-colors caret-gold-400 ${
+                className={`w-full pl-10 pr-10 py-3.5 rounded-xl border bg-surface/90 backdrop-blur-sm text-[#F1E9D8] inter text-sm font-medium placeholder-slate-400/40 focus:outline-none focus:border-gold-strong focus:bg-surface/95 transition-colors caret-gold-400 ${
                   errors.name ? 'border-red-500/50' : 'border-gold-muted'
                 }`}
               />
@@ -221,13 +219,13 @@ export default function FreeKundliPage() {
                     key={g.id}
                     type="button"
                     onClick={() => setGender(g.id as any)}
-                    className={`flex items-center gap-2 px-4 py-3 rounded-xl border bg-surface/80 text-sm font-medium transition-all ${
+                    className={`flex items-center gap-2 px-4 py-3 rounded-xl border bg-surface/90 backdrop-blur-sm text-sm font-medium transition-all ${
                       gender === g.id
                         ? 'border-gold-strong text-gold-300 bg-gold-400/10 shadow-luxury'
-                        : 'text-slate-500 border-gold-muted hover:text-gold-300 hover:border-gold-strong hover:bg-gold-400/5'
+                        : 'text-slate-400 border-gold-muted hover:text-gold-300 hover:border-gold-strong hover:bg-surface/95'
                     }`}
                   >
-                    <g.icon className={`w-4 h-4 ${gender === g.id ? 'text-gold-400' : 'text-slate-500'}`} />
+                    <g.icon className={`w-4 h-4 ${gender === g.id ? 'text-gold-400' : 'text-slate-400'}`} />
                     <span>{g.label}</span>
                   </button>
                 ))}
@@ -240,8 +238,8 @@ export default function FreeKundliPage() {
                 Birth date
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <Calendar className="w-4 h-4 text-slate-500" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <Calendar className="w-4 h-4 text-slate-400" />
                 </div>
                 <input
                   type="date"
@@ -256,7 +254,7 @@ export default function FreeKundliPage() {
                       });
                     }
                   }}
-                  className={`w-full pl-10 pr-3 py-3 rounded-xl border bg-surface/80 text-soft inter text-sm font-light placeholder-slate-600/60 focus:outline-none focus:border-gold-strong transition-colors caret-gold-400 ${
+                  className={`w-full pl-10 pr-3 py-3.5 rounded-xl border bg-surface/90 backdrop-blur-sm text-[#F1E9D8] inter text-sm font-medium placeholder-slate-400/40 focus:outline-none focus:border-gold-strong focus:bg-surface/95 transition-colors caret-gold-400 ${
                     errors.birthDate ? 'border-red-500/50' : 'border-gold-muted'
                   }`}
                 />
@@ -276,8 +274,8 @@ export default function FreeKundliPage() {
                 <span className="text-xs text-slate-600 font-normal">optional</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <Clock className="w-4 h-4 text-slate-500" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <Clock className="w-4 h-4 text-slate-400" />
                 </div>
                 <input
                   type="time"
@@ -292,7 +290,7 @@ export default function FreeKundliPage() {
                       });
                     }
                   }}
-                  className={`w-full pl-10 pr-3 py-3 rounded-xl border bg-surface/80 text-soft inter text-sm font-light placeholder-slate-600/60 focus:outline-none focus:border-gold-strong transition-colors caret-gold-400 ${
+                  className={`w-full pl-10 pr-3 py-3.5 rounded-xl border bg-surface/90 backdrop-blur-sm text-[#F1E9D8] inter text-sm font-medium placeholder-slate-400/40 focus:outline-none focus:border-gold-strong focus:bg-surface/95 transition-colors caret-gold-400 ${
                     errors.birthTime ? 'border-red-500/50' : 'border-gold-muted'
                   }`}
                 />
@@ -311,8 +309,8 @@ export default function FreeKundliPage() {
                 Birth place
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                  <MapPin className="w-4 h-4 text-slate-500" />
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <MapPin className="w-4 h-4 text-slate-400" />
                 </div>
                 <CityAutocomplete
                   value={city}
@@ -328,20 +326,20 @@ export default function FreeKundliPage() {
           </div>
 
           {/* Collapsible Advanced Settings */}
-          <div className="border border-gold-muted rounded-xl overflow-hidden bg-surface/50">
+          <div className="border border-gold-muted rounded-xl overflow-hidden bg-surface/90 backdrop-blur-sm">
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className="w-full px-4 py-3 flex items-center justify-between text-xs font-medium text-slate-500 hover:text-gold-300 hover:bg-gold-400/5 transition-colors"
+              className="w-full px-4 py-3 flex items-center justify-between text-xs font-medium text-slate-400 hover:text-gold-300 hover:bg-gold-400/5 transition-colors"
             >
               <div className="flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-slate-500 group-hover:text-gold-400 transition-colors" />
+                <Sliders className="w-4 h-4 text-slate-400 group-hover:text-gold-400 transition-colors" />
                 <span>Advanced Ephemeris & Coordinate Overrides</span>
               </div>
               {showAdvanced ? (
-                <ChevronUp className="w-4 h-4 text-slate-500" />
+                <ChevronUp className="w-4 h-4 text-slate-400" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-slate-500" />
+                <ChevronDown className="w-4 h-4 text-slate-400" />
               )}
             </button>
 
@@ -355,7 +353,7 @@ export default function FreeKundliPage() {
                     <select
                       value={ayanamsa}
                       onChange={(e) => setAyanamsa(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/80 text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
+                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/90 text-[#F1E9D8] inter text-xs font-medium focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
                     >
                       <option value="Lahiri">Lahiri (Chitra Paksha)</option>
                       <option value="Raman">B.V. Raman</option>
@@ -372,7 +370,7 @@ export default function FreeKundliPage() {
                     <select
                       value={houseSystem}
                       onChange={(e) => setHouseSystem(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/80 text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
+                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/90 text-[#F1E9D8] inter text-xs font-medium focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
                     >
                       <option value="Placidus">Placidus (KP Standard)</option>
                       <option value="Equal">Equal House (30° Bhava)</option>
@@ -388,7 +386,7 @@ export default function FreeKundliPage() {
                     <select
                       value={nodeCalc}
                       onChange={(e) => setNodeCalc(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/80 text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
+                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/90 text-[#F1E9D8] inter text-xs font-medium focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
                     >
                       <option value="True">True Node (Oscillating)</option>
                       <option value="Mean">Mean Node (Average)</option>
@@ -405,7 +403,7 @@ export default function FreeKundliPage() {
                       type="text"
                       value={customLat}
                       onChange={(e) => setCustomLat(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/80 text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
+                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/90 text-[#F1E9D8] inter text-xs font-medium focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
                     />
                   </div>
                   <div>
@@ -416,7 +414,7 @@ export default function FreeKundliPage() {
                       type="text"
                       value={customLon}
                       onChange={(e) => setCustomLon(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/80 text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
+                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/90 text-[#F1E9D8] inter text-xs font-medium focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
                     />
                   </div>
                   <div>
@@ -427,7 +425,7 @@ export default function FreeKundliPage() {
                       type="text"
                       value={customTz}
                       onChange={(e) => setCustomTz(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/80 text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
+                      className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-surface/90 text-[#F1E9D8] inter text-xs font-medium focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
                     />
                   </div>
                 </div>
