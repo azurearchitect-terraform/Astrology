@@ -145,7 +145,6 @@ export default function FreeKundliPage() {
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gold-400/10 blur-[128px]" />
           <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-purple-400/10 blur-[128px]" />
-          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-gold-300/15 blur-[96px]" />
         </div>
 
         <div className="max-w-5xl mx-auto text-center">
@@ -178,10 +177,20 @@ export default function FreeKundliPage() {
       {/* Kundli Calculator Form */}
       <section className="px-6 sm:px-8 lg:px-12 pb-32">
         <div className="max-w-3xl mx-auto">
-          <div className="glass-panel-strong rounded-2xl p-8 sm:p-12 border-gold-muted">
-            <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Premium Form Panel */}
+          <div className="relative rounded-3xl border border-gold-muted/50 bg-surface/60 backdrop-blur-xl p-1 sm:p-0 shadow-luxury">
+            {/* Top decorative accent */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+
+            <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-8">
               {/* Header */}
               <div className="mb-6 text-center">
+                <div className="flex items-center justify-center gap-2 mb-3">
+                  <Compass className="w-4 h-4 text-gold-400" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gold-300 bg-gold-300/10 px-3 py-1 rounded-full border border-gold-muted/30">
+                    Birth Chart Calculator
+                  </span>
+                </div>
                 <h2 className="cormorant text-xl sm:text-2xl font-light text-soft mb-2 tracking-tight">
                   Your Birth Details
                 </h2>
@@ -197,7 +206,7 @@ export default function FreeKundliPage() {
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                    <User className="w-4 h-4" />
+                    <User className="w-4 h-4 text-slate-500" />
                   </div>
                   <input
                     type="text"
@@ -213,7 +222,7 @@ export default function FreeKundliPage() {
                       }
                     }}
                     placeholder="Enter full name"
-                    className={`w-full pl-10 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-400 focus:outline-none focus:border-gold-strong transition-colors ${
+                    className={`w-full pl-10 py-3.5 rounded-xl border bg-[rgba(2,6,10,0.6)] text-soft inter text-sm font-light placeholder-slate-400/80 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
                       errors.name ? 'border-red-500/50' : 'border-gold-muted'
                     }`}
                   />
@@ -240,7 +249,7 @@ export default function FreeKundliPage() {
                       onClick={() => setGender(g.id as any)}
                       className={`py-2.5 rounded-lg text-xs font-medium transition-all ${
                         gender === g.id
-                          ? 'bg-gold-300/10 text-gold-300 border border-gold-strong shadow-luxury'
+                          ? 'bg-gold-300/15 text-gold-300 border border-gold-strong shadow-luxury'
                           : 'text-slate-500 hover:text-gold-300 hover:bg-gold-300/5'
                       }`}
                     >
@@ -258,7 +267,7 @@ export default function FreeKundliPage() {
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                      <Calendar className="w-4 h-4" />
+                      <Calendar className="w-4 h-4 text-slate-500" />
                     </div>
                     <input
                       type="date"
@@ -273,7 +282,7 @@ export default function FreeKundliPage() {
                           });
                         }
                       }}
-                      className={`w-full pl-10 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-400 focus:outline-none focus:border-gold-strong transition-colors ${
+                      className={`w-full pl-10 py-3.5 rounded-xl border bg-[rgba(2,6,10,0.6)] text-soft inter text-sm font-light placeholder-slate-400/80 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
                         errors.birthDate ? 'border-red-500/50' : 'border-gold-muted'
                       }`}
                     />
@@ -289,7 +298,7 @@ export default function FreeKundliPage() {
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
-                      <Clock className="w-4 h-4" />
+                      <Clock className="w-4 h-4 text-slate-500" />
                     </div>
                     <input
                       type="time"
@@ -304,7 +313,7 @@ export default function FreeKundliPage() {
                           });
                         }
                       }}
-                      className={`w-full pl-10 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-400 focus:outline-none focus:border-gold-strong transition-colors ${
+                      className={`w-full pl-10 py-3.5 rounded-xl border bg-[rgba(2,6,10,0.6)] text-soft inter text-sm font-light placeholder-slate-400/80 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
                         errors.birthTime ? 'border-red-500/50' : 'border-gold-muted'
                       }`}
                     />
@@ -327,12 +336,14 @@ export default function FreeKundliPage() {
                     </span>
                   )}
                 </div>
-                <CityAutocomplete
-                  value={city}
-                  onChange={handleCityChange}
-                  error={errors.city}
-                  placeholder="Type city name (e.g. Surat, Ahmedabad, Mumbai, London)..."
-                />
+                <div className="relative">
+                  <CityAutocomplete
+                    value={city}
+                    onChange={handleCityChange}
+                    error={errors.city}
+                    placeholder="Type city name (e.g. Surat, Ahmedabad, Mumbai, London)..."
+                  />
+                </div>
                 {errors.city && (
                   <p className="inter text-[10px] text-red-400 font-light mt-1">{errors.city}</p>
                 )}
@@ -366,7 +377,7 @@ export default function FreeKundliPage() {
                         <select
                           value={ayanamsa}
                           onChange={(e) => setAyanamsa(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none"
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.6)] text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
                         >
                           <option value="Lahiri">Lahiri (Chitra Paksha)</option>
                           <option value="Raman">B.V. Raman</option>
@@ -383,7 +394,7 @@ export default function FreeKundliPage() {
                         <select
                           value={houseSystem}
                           onChange={(e) => setHouseSystem(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none"
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.6)] text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
                         >
                           <option value="Placidus">Placidus (KP Standard)</option>
                           <option value="Equal">Equal House (30° Bhava)</option>
@@ -399,7 +410,7 @@ export default function FreeKundliPage() {
                         <select
                           value={nodeCalc}
                           onChange={(e) => setNodeCalc(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none"
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.6)] text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none caret-gold-400"
                         >
                           <option value="True">True Node (Oscillating)</option>
                           <option value="Mean">Mean Node (Average)</option>
@@ -416,7 +427,7 @@ export default function FreeKundliPage() {
                           type="text"
                           value={customLat}
                           onChange={(e) => setCustomLat(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors"
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.6)] text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
                         />
                       </div>
                       <div>
@@ -427,7 +438,7 @@ export default function FreeKundliPage() {
                           type="text"
                           value={customLon}
                           onChange={(e) => setCustomLon(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors"
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.6)] text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
                         />
                       </div>
                       <div>
@@ -438,7 +449,7 @@ export default function FreeKundliPage() {
                           type="text"
                           value={customTz}
                           onChange={(e) => setCustomTz(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors"
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.6)] text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors caret-gold-400"
                         />
                       </div>
                     </div>
@@ -446,11 +457,11 @@ export default function FreeKundliPage() {
                 )}
               </div>
 
-              {/* Submit CTA Button */}
+              {/* Submit CTA Button - Premium Gradient */}
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 rounded-xl border border-gold-strong bg-gradient-to-r from-gold-400/10 via-transparent to-gold-400/10 text-gold-300 inter text-xs font-medium uppercase tracking-wider shadow-luxury hover:bg-gold-400/20 hover:text-gold-500 hover:border-gold-strong transition-colors disabled:opacity-50 disabled:cursor-not-allowed caret-gold-400"
               >
                 {submitting ? (
                   <>
