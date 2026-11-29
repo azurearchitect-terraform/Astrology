@@ -11,12 +11,13 @@ import {
   ChevronDown,
   ChevronUp,
   MapPin,
-  CheckCircle2,
   Compass,
   ArrowRight,
-  ShieldAlert
+  Moon,
+  Sun,
+  Wind,
 } from 'lucide-react';
-import Navbar from '../../components/Navbar';
+import Navbar from '../../components/layout/navbar';
 import CityAutocomplete from '../../components/CityAutocomplete';
 import { findCityOrFallback, City } from '../../lib/cities';
 
@@ -66,7 +67,7 @@ export default function FreeKundliPage() {
     setCustomLon(data.lon.toString());
     setCustomTz(data.timezone);
     if (errors.city) {
-      setErrors(prev => {
+      setErrors((prev) => {
         const next = { ...prev };
         delete next.city;
         return next;
@@ -136,56 +137,75 @@ export default function FreeKundliPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFBF5]">
+    <div className="min-h-screen flex flex-col bg-[#080B18] text-[#F1E9D8] font-sans antialiased selection:bg-gold-400 selection:text-ink-950">
       <Navbar />
 
-      <main className="flex-1 py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-saffron-600" />
-              <span>Free Janam Kundli Calculator</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Get Your Vedic Birth Chart
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Enter your exact birth details for Swiss Ephemeris calculations, Shadbala, and 7-tab Astrotalk report.
-            </p>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden px-6 sm:px-8 lg:px-12 py-20 sm:py-28">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gold-400/10 blur-[128px]" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-purple-400/10 blur-[128px]" />
+          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-gold-300/15 blur-[96px]" />
+        </div>
 
-            {/* Quick Demo Fill Button */}
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-all shadow-xs"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-saffron-600" />
-                <span>Fill Demo (Surat - 16/12/1989 09:20 AM)</span>
-              </button>
-            </div>
+        <div className="max-w-5xl mx-auto text-center">
+          <span className="kicker inline-block mb-4">
+            Pillar I • Classical Astrology
+          </span>
+          <h1 className="cormorant text-3xl sm:text-5xl lg:text-6xl font-light text-soft tracking-tight leading-tight mb-6">
+            Janam Kundli &amp;<br />
+            <span className="italic text-gold-300">Sacred Birth Chart</span>
+          </h1>
+          <p className="inter text-base sm:text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+            Enter your exact birth details for Swiss Ephemeris calculations, Shadbala analysis,
+            and a complete Vedic horoscope report prepared under authentic astrological timing.
+          </p>
+
+          {/* Quick Demo Fill Button */}
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={handleFillDemo}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl border border-gold-muted bg-transparent text-gold-400 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:border-gold-strong transition-colors"
+            >
+              <Sparkles className="w-3 h-3 text-gold-400" />
+              <span>Fill Demo (Surat • 16/12/1989 • 09:20)</span>
+            </button>
           </div>
+        </div>
+      </section>
 
-          {/* Form Card */}
-          <div className="bg-white rounded-2xl border border-amber-200/80 shadow-card p-6 sm:p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Kundli Calculator Form */}
+      <section className="px-6 sm:px-8 lg:px-12 pb-32">
+        <div className="max-w-3xl mx-auto">
+          <div className="glass-panel-strong rounded-2xl p-8 sm:p-12 border-gold-muted">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              {/* Header */}
+              <div className="mb-6 text-center">
+                <h2 className="cormorant text-xl sm:text-2xl font-light text-soft mb-2 tracking-tight">
+                  Your Birth Details
+                </h2>
+                <p className="inter text-xs text-slate-500 font-light uppercase tracking-wider">
+                  Precise coordinates for accurate chart calculation
+                </p>
+              </div>
+
               {/* Name Input */}
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Full Name <span className="text-red-500">*</span>
+              <div className="space-y-2">
+                <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                  Full Name <span className="text-gold-400">*</span>
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <User className="w-5 h-5" />
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                    <User className="w-4 h-4" />
                   </div>
                   <input
                     type="text"
                     value={name}
-                    onChange={e => {
+                    onChange={(e) => {
                       setName(e.target.value);
                       if (errors.name) {
-                        setErrors(prev => {
+                        setErrors((prev) => {
                           const next = { ...prev };
                           delete next.name;
                           return next;
@@ -193,155 +213,160 @@ export default function FreeKundliPage() {
                       }
                     }}
                     placeholder="Enter full name"
-                    className={`input-field pl-11 ${errors.name ? 'border-red-400 focus:ring-red-400/30' : ''}`}
+                    className={`w-full px-4 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-600 focus:outline-none focus:border-gold-strong transition-colors ${
+                      errors.name ? 'border-red-500/50' : 'border-gold-muted'
+                    }`}
                   />
                 </div>
-                {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                {errors.name && (
+                  <p className="inter text-[10px] text-red-400 font-light mt-1">{errors.name}</p>
+                )}
               </div>
 
-              {/* Segmented Gender Toggle (Male, Female, Other - Zero Duplicates) */}
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Gender <span className="text-red-500">*</span>
+              {/* Gender Toggle */}
+              <div className="space-y-2">
+                <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                  Gender <span className="text-gold-400">*</span>
                 </label>
-                <div className="grid grid-cols-3 gap-2 p-1 bg-amber-50/70 rounded-xl border border-amber-200/80">
-                  <button
-                    type="button"
-                    onClick={() => setGender('male')}
-                    className={`py-2 px-4 rounded-lg text-sm font-semibold transition-all ${
-                      gender === 'male'
-                        ? 'bg-gradient-to-r from-saffron-500 to-amber-500 text-white shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    Male
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGender('female')}
-                    className={`py-2 px-4 rounded-lg text-sm font-semibold transition-all ${
-                      gender === 'female'
-                        ? 'bg-gradient-to-r from-saffron-500 to-amber-500 text-white shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    Female
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setGender('other')}
-                    className={`py-2 px-4 rounded-lg text-sm font-semibold transition-all ${
-                      gender === 'other'
-                        ? 'bg-gradient-to-r from-saffron-500 to-amber-500 text-white shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    Other
-                  </button>
+                <div className="grid grid-cols-3 gap-2 p-1 rounded-xl border border-gold-muted bg-surface/30">
+                  {[
+                    { id: 'male', label: 'Male' },
+                    { id: 'female', label: 'Female' },
+                    { id: 'other', label: 'Other' },
+                  ].map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => setGender(g.id as any)}
+                      className={`py-2.5 rounded-lg text-xs font-medium transition-all ${
+                        gender === g.id
+                          ? 'bg-gold-300/10 text-gold-300 border border-gold-strong shadow-luxury'
+                          : 'text-slate-500 hover:text-gold-300 hover:bg-gold-300/5'
+                      }`}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Date & Time Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Date of Birth <span className="text-red-500">*</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                    Date of Birth <span className="text-gold-400">*</span>
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                      <Calendar className="w-5 h-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                      <Calendar className="w-4 h-4" />
                     </div>
                     <input
                       type="date"
                       value={birthDate}
-                      onChange={e => {
+                      onChange={(e) => {
                         setBirthDate(e.target.value);
                         if (errors.birthDate) {
-                          setErrors(prev => {
+                          setErrors((prev) => {
                             const next = { ...prev };
                             delete next.birthDate;
                             return next;
                           });
                         }
                       }}
-                      className={`input-field pl-11 ${errors.birthDate ? 'border-red-400 focus:ring-red-400/30' : ''}`}
+                      className={`w-full px-4 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-600 focus:outline-none focus:border-gold-strong transition-colors ${
+                        errors.birthDate ? 'border-red-500/50' : 'border-gold-muted'
+                      }`}
                     />
                   </div>
-                  {errors.birthDate && <p className="text-red-500 text-xs mt-1">{errors.birthDate}</p>}
+                  {errors.birthDate && (
+                    <p className="inter text-[10px] text-red-400 font-light mt-1">{errors.birthDate}</p>
+                  )}
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Time of Birth <span className="text-red-500">*</span>
+                <div className="space-y-2">
+                  <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                    Time of Birth <span className="text-gold-400">*</span>
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                      <Clock className="w-5 h-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                      <Clock className="w-4 h-4" />
                     </div>
                     <input
                       type="time"
                       value={birthTime}
-                      onChange={e => {
+                      onChange={(e) => {
                         setBirthTime(e.target.value);
                         if (errors.birthTime) {
-                          setErrors(prev => {
+                          setErrors((prev) => {
                             const next = { ...prev };
                             delete next.birthTime;
                             return next;
                           });
                         }
                       }}
-                      className={`input-field pl-11 ${errors.birthTime ? 'border-red-400 focus:ring-red-400/30' : ''}`}
+                      className={`w-full px-4 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-600 focus:outline-none focus:border-gold-strong transition-colors ${
+                        errors.birthTime ? 'border-red-500/50' : 'border-gold-muted'
+                      }`}
                     />
                   </div>
-                  {errors.birthTime && <p className="text-red-500 text-xs mt-1">{errors.birthTime}</p>}
+                  {errors.birthTime && (
+                    <p className="inter text-[10px] text-red-400 font-light mt-1">{errors.birthTime}</p>
+                  )}
                 </div>
               </div>
 
-              {/* Birth City Autocomplete Combobox */}
-              <div>
+              {/* Birth City */}
+              <div className="space-y-2">
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
-                    Birth City / Place of Birth <span className="text-red-500">*</span>
+                  <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+                    Birth City <span className="text-gold-400">*</span>
                   </label>
                   {cityData && (
-                    <span className="text-[11px] text-amber-800 font-mono">
-                      {cityData.lat.toFixed(2)}°N, {cityData.lon.toFixed(2)}°E ({cityData.timezone})
+                    <span className="inter text-[10px] text-gold-400 font-mono">
+                      {cityData.lat.toFixed(2)}°N, {cityData.lon.toFixed(2)}°E
                     </span>
                   )}
                 </div>
-
                 <CityAutocomplete
                   value={city}
                   onChange={handleCityChange}
                   error={errors.city}
                   placeholder="Type city name (e.g. Surat, Ahmedabad, Mumbai, London)..."
                 />
+                {errors.city && (
+                  <p className="inter text-[10px] text-red-400 font-light mt-1">{errors.city}</p>
+                )}
               </div>
 
               {/* Collapsible Advanced Settings */}
-              <div className="border border-amber-200/70 rounded-xl overflow-hidden bg-amber-50/30">
+              <div className="border border-gold-muted rounded-xl overflow-hidden bg-surface/30">
                 <button
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className="w-full px-4 py-3 flex items-center justify-between text-xs font-semibold text-slate-700 hover:bg-amber-100/50 transition-colors"
+                  className="w-full px-4 py-3 flex items-center justify-between text-xs font-medium text-slate-500 hover:text-gold-300 hover:bg-gold-300/5 transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-saffron-600" />
+                    <Sliders className="w-4 h-4 text-slate-500 group-hover:text-gold-400 transition-colors" />
                     <span>Advanced Ephemeris & Coordinate Overrides</span>
                   </div>
-                  {showAdvanced ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  {showAdvanced ? (
+                    <ChevronUp className="w-4 h-4 text-slate-500" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-500" />
+                  )}
                 </button>
 
                 {showAdvanced && (
-                  <div className="p-4 pt-2 space-y-4 border-t border-amber-200/60 bg-white">
+                  <div className="p-4 pt-2 space-y-4 border-t border-gold-muted">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">Ayanamsa</label>
+                        <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">
+                          Ayanamsa
+                        </label>
                         <select
                           value={ayanamsa}
-                          onChange={e => setAyanamsa(e.target.value)}
-                          className="input-field text-xs py-1.5"
+                          onChange={(e) => setAyanamsa(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none"
                         >
                           <option value="Lahiri">Lahiri (Chitra Paksha)</option>
                           <option value="Raman">B.V. Raman</option>
@@ -352,11 +377,13 @@ export default function FreeKundliPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">House System</label>
+                        <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">
+                          House System
+                        </label>
                         <select
                           value={houseSystem}
-                          onChange={e => setHouseSystem(e.target.value)}
-                          className="input-field text-xs py-1.5"
+                          onChange={(e) => setHouseSystem(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none"
                         >
                           <option value="Placidus">Placidus (KP Standard)</option>
                           <option value="Equal">Equal House (30° Bhava)</option>
@@ -366,11 +393,13 @@ export default function FreeKundliPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">Rahu/Ketu Node</label>
+                        <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">
+                          Rahu/Ketu Node
+                        </label>
                         <select
                           value={nodeCalc}
-                          onChange={e => setNodeCalc(e.target.value)}
-                          className="input-field text-xs py-1.5"
+                          onChange={(e) => setNodeCalc(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-light focus:outline-none focus:border-gold-strong transition-colors appearance-none"
                         >
                           <option value="True">True Node (Oscillating)</option>
                           <option value="Mean">Mean Node (Average)</option>
@@ -378,32 +407,38 @@ export default function FreeKundliPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                    <div className="grid grid-cols-3 gap-3 pt-2 border-t border-gold-muted/50">
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">Latitude (°N)</label>
+                        <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">
+                          Latitude (°N)
+                        </label>
                         <input
                           type="text"
                           value={customLat}
-                          onChange={e => setCustomLat(e.target.value)}
-                          className="input-field text-xs py-1.5 font-mono"
+                          onChange={(e) => setCustomLat(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">Longitude (°E)</label>
+                        <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">
+                          Longitude (°E)
+                        </label>
                         <input
                           type="text"
                           value={customLon}
-                          onChange={e => setCustomLon(e.target.value)}
-                          className="input-field text-xs py-1.5 font-mono"
+                          onChange={(e) => setCustomLon(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">IANA Timezone</label>
+                        <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1">
+                          IANA Timezone
+                        </label>
                         <input
                           type="text"
                           value={customTz}
-                          onChange={e => setCustomTz(e.target.value)}
-                          className="input-field text-xs py-1.5 font-mono"
+                          onChange={(e) => setCustomTz(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-mono focus:outline-none focus:border-gold-strong transition-colors"
                         />
                       </div>
                     </div>
@@ -415,25 +450,25 @@ export default function FreeKundliPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl text-base font-bold text-white bg-gradient-to-r from-saffron-500 via-amber-500 to-amber-600 hover:from-saffron-600 hover:to-amber-700 shadow-md shadow-amber-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-75"
+                className="w-full py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-gold-300 border-t-transparent rounded-full animate-spin" />
                     <span>Calculating Vedic Ephemeris...</span>
                   </>
                 ) : (
                   <>
-                    <Compass className="w-5 h-5" />
+                    <Compass className="w-4 h-4" />
                     <span>Generate Free Kundli Report</span>
-                    <ArrowRight className="w-4 h-4 ml-1" />
+                    <ArrowRight className="w-3 h-3 ml-1" />
                   </>
                 )}
               </button>
             </form>
           </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
