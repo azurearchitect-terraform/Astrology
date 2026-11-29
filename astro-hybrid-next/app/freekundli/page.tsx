@@ -244,6 +244,7 @@ export default function FreeKundliPage() {
                 <input
                   type="date"
                   value={birthDate}
+                  style={{ colorScheme: 'dark' }}
                   onChange={(e) => {
                     setBirthDate(e.target.value);
                     if (errors.birthDate) {
@@ -271,7 +272,7 @@ export default function FreeKundliPage() {
             <div className="space-y-2">
               <label className="inter text-[10px] font-medium text-slate-500 uppercase tracking-wider block">
                 Birth time
-                <span className="text-xs text-slate-600 font-normal">optional</span>
+                <span className="ml-2 text-xs text-slate-600 font-normal">optional</span>
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -280,6 +281,7 @@ export default function FreeKundliPage() {
                 <input
                   type="time"
                   value={birthTime}
+                  style={{ colorScheme: 'dark' }}
                   onChange={(e) => {
                     setBirthTime(e.target.value);
                     if (errors.birthTime) {
@@ -437,7 +439,7 @@ export default function FreeKundliPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-4 rounded-xl border border-gold-strong bg-gradient-to-r from-gold-400 via-amber-500 to-gold-400 text-ink-950 inter text-sm font-bold uppercase tracking-wider shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed caret-gold-400"
+            className="w-full py-3 flex items-center justify-center gap-2 rounded-xl border border-gold-strong bg-gradient-to-r from-gold-400 via-amber-500 to-gold-400 text-ink-950 inter text-sm font-bold uppercase tracking-wider shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed caret-gold-400"
           >
             {submitting ? (
               <>
@@ -445,11 +447,11 @@ export default function FreeKundliPage() {
                 <span>Generating Kundli...</span>
               </>
             ) : (
-              <>
+              <div className="flex items-center gap-2">
                 <Compass className="w-4 h-4" />
                 <span>Generate Kundli</span>
-                <ArrowRight className="w-3 h-3 ml-1" />
-              </>
+                <ArrowRight className="w-3 h-3" />
+              </div>
             )}
           </button>
         </form>
