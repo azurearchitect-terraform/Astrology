@@ -472,7 +472,6 @@ export default function FreeKundliPage() {
                   <>
                     <Compass className="w-4 h-4" />
                     <span>Generate Free Kundli Report</span>
-                    <ArrowRight className="w-3 h-3 ml-1" />
                   </>
                 )}
               </button>
