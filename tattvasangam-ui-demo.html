@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TattvaSangam — Where Ancient Wisdom Meets Cosmic Consciousness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cormorant: ['Cormorant Garamond', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              950: '#080B18',
+              900: '#0e1320',
+              800: '#10182D',
+              700: '#1a2233',
+              600: '#242e44',
+            },
+            gold: {
+              50: '#f7f1e3',
+              100: '#efe0c1',
+              200: '#e6cf9e',
+              300: '#d4b477',
+              400: '#b18b4d',
+              500: '#8c6d1e',
+            },
+            purple: {
+              400: '#8C80B7',
+              500: '#7a70a5',
+            },
+            slate: {
+              400: '#A8A9B3',
+              500: '#8e9099',
+            },
+            ivory: '#F1E9D8',
+            soft: '#F8F6F0',
+          },
+          borderColor: {
+            'gold-muted': 'rgba(177, 139, 77, 0.35)',
+            'gold-soft': 'rgba(212, 180, 119, 0.2)',
+          },
+          backgroundColor: {
+            'surface': '#10182D',
+            'glass': 'rgba(16, 24, 45, 0.6)',
+          },
+          boxShadow: {
+            'luxury': '0 1px 0 rgba(212, 180, 119, 0.15)',
+            'luxury-hover': '0 1px 0 rgba(212, 180, 119, 0.35), 0 12px 40px -12px rgba(0, 0, 0, 0.6)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: #080B18;
+      color: #F1E9D8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif-display { font-family: 'Cormorant Garamond', serif; }
+    .brand-wordmark { font-family: 'Cinzel', serif; letter-spacing: 0.14em; }
+
+    /* Text selection fix - gold highlight */
+    ::selection {
+      background: #D4B477;
+      color: #080B18;
+    }
+    ::-moz-selection {
+      background: #D4B477;
+      color: #080B18;
+    }
+
+    /* Selective glassmorphism */
+    .glass-panel {
+      background: rgba(16, 24, 45, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(177, 139, 77, 0.35);
+    }
+    .glass-panel-strong {
+      background: rgba(16, 24, 45, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(177, 139, 77, 0.45);
+    }
+
+    /* Gold hairline borders */
+    .hairline-gold {
+      border: 1px solid rgba(177, 139, 77, 0.35);
+    }
+    .hairline-gold-hover {
+      border: 1px solid rgba(177, 139, 77, 0.35);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hairline-gold-hover:hover {
+      border-color: rgba(212, 180, 119, 0.6);
+    }
+
+    /* Ambient orbs */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+      animation: float 20s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(2rem, -1rem) scale(1.05); }
+    }
+
+    /* Luxury button */
+    .btn-luxury {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      border: 1px solid rgba(212, 180, 119, 0.45);
+      background: transparent;
+      color: #D4B477;
+      padding: 0.85rem 2.25rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-luxury:hover {
+      background: #D4B477;
+      color: #080B18;
+      border-color: #D4B477;
+    }
+    .btn-luxury-outline {
+      border-color: rgba(177, 139, 77, 0.35);
+      color: #F1E9D8;
+    }
+    .btn-luxury-outline:hover {
+      border-color: #D4B477;
+      color: #D4B477;
+    }
+
+    /* Currency toggle */
+    .currency-btn {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(177, 139, 77, 0.35);
+      color: #A8A9B3;
+      background: transparent;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.35rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+    .currency-btn.active {
+      border-color: rgba(212, 180, 119, 0.55);
+      color: #D4B477;
+      background: rgba(212, 180, 119, 0.05);
+    }
+
+    /* Section heading pattern */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(212, 180, 119, 0.08);
+      border: 1px solid rgba(212, 180, 119, 0.25);
+      color: #D4B477;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-family: 'Inter', sans-serif;
+    }
+    .kicker svg { width: 1rem; height: 1rem; fill: #D4B477; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #080B18; }
+    ::-webkit-scrollbar-thumb { background: #10182D; border: 1px solid #1a2233; }
+
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category accent colors */
+    .cat-astrology { border-color: rgba(140, 128, 183, 0.35); }
+    .cat-astrology .accent-dot { background: #8C80B7; }
+    .cat-tantra { border-color: rgba(139, 60, 60, 0.35); }
+    .cat-tantra .accent-dot { background: #C0504D; }
+    .cat-vastu { border-color: rgba(70, 110, 60, 0.35); }
+    .cat-vastu .accent-dot { background: #5A7E4A; }
+    .cat-tarot { border-color: rgba(100, 40, 70, 0.35); }
+    .cat-tarot .accent-dot { background: #7A2E52; }
+    .cat-witchcraft { border-color: rgba(100, 60, 130, 0.35); }
+    .cat-witchcraft .accent-dot { background: #7A50A5; }
+    .cat-hoodoo { border-color: rgba(160, 90, 40, 0.35); }
+    .cat-hoodoo .accent-dot { background: #C07A4D; }
+
+    /* Cart drawer */
+    .cart-drawer {
+      position: fixed;
+      right: 0; top: 0; bottom: 0;
+      width: 100%; max-width: 420px;
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-overlay {
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      opacity: 0; transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .cart-overlay.show { opacity: 1; pointer-events: auto; }
+
+    @media (max-width: 767px) {
+      .brand-wordmark { font-size: 1.25rem; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Ambient -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <div class="ambient-orb top-[-10%] left-[-10%] w-[44rem] h-[44rem] bg-[#D4B477]/10" style="animation-delay: 0s;"></div>
+    <div class="ambient-orb bottom-[-15%] right-[-15%] w-[52rem] h-[52rem] bg-[#8C80B7]/10" style="animation-delay: -7s;"></div>
+    <div class="ambient-orb top-[35%] left-[40%] w-[32rem] h-[32rem] bg-[#F1E9D8]/05" style="animation-delay: -14s;"></div>
+  </div>
+
+  <!-- Navbar - Fixed spacing, only Cart icon, 8 nav links (no Community/Consultations) -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-gold-muted" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded border border-gold-muted flex items-center justify-center group-hover:border-gold-soft transition-colors shrink-0">
+          <span class="text-gold-300 text-[10px] font-bold brand-wordmark tracking-widest">TS</span>
+        </div>
+        <div class="leading-tight">
+          <div class="brand-wordmark text-xl font-bold text-soft tracking-widest">Tattva<span class="text-gold-300">Sangam</span></div>
+          <div class="text-[9px] uppercase tracking-widest text-slate-500 font-inter font-medium mt-1">Luxury Spiritual Ecosystem</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 font-inter text-xs font-medium uppercase tracking-widest">
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Astrology</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Tantra</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Vastu</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Tarot</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Witchcraft</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Hoodoo</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Spiritual Store</a>
+        <a href="#" class="text-slate-500 hover:text-gold-300 transition-colors">Learn</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-1.5 px-2 py-1.5 rounded border border-gold-muted bg-gold-300/05">
+          <button class="currency-btn" id="curUSD">USD</button>
+          <button class="currency-btn active" id="curINR">INR</button>
+        </div>
+        <button class="w-9 h-9 rounded border border-gold-muted flex items-center justify-center text-slate-400 hover:text-gold-300 hover:border-gold-soft transition-colors relative" id="cartBtnDesktop" aria-label="Cart">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23.46 1H1z"/></svg>
+          <span class="absolute -top-1 -right-1 w-2 h-2 bg-D4B477 rounded-full border-2 border-ink-950"></span>
+        </button>
+        <button class="w-9 h-9 rounded border border-gold-muted flex items-center justify-center text-slate-400 hover:text-gold-300 hover:border-gold-soft transition-colors md:hidden" id="menuBtn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative z-10 pt-36 pb-30 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-gold-soft bg-gold-300/10 text-gold-300 text-[10px] font-bold uppercase tracking-widest mb-10 backdrop-blur-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-300/60"></span>
+        New Consecrated Collection — Autumn 2026
+      </div>
+      <h1 class="cormorant text-5xl md:text-7xl lg:text-8xl font-light leading-tight text-soft mb-8 tracking-tight">
+        Where Ancient Wisdom<br>
+        Meets Cosmic Consciousness.
+      </h1>
+      <p class="inter text-lg text-slate-400 max-w-2xl mx-auto mb-14 font-light leading-relaxed">
+        A luxury digital sanctuary and confluence of ancient spiritual traditions —<br>
+        Astrology, Tantra, Vastu Shastra, Tarot, Witchcraft, Hoodoo —<br>
+        expert consultations, interactive learning, and an Amazon-grade spiritual e-commerce experience.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#explore" class="btn-luxury w-full sm:w-auto">Explore Spiritual Wisdom<span>→</span></a>
+        <a href="#store" class="btn-luxury-outline w-full sm:w-auto">Discover Spiritual Store<span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Categories -->
+  <section class="py-24 px-6" id="explore">
+    <div class="max-w-7xl mx-auto">
+      <div class="section-head">
+        <div>
+          <span class="kicker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6M12 18l2 2"/></svg> Explore Our Spiritual Universe</span>
+          <h2 class="cormorant text-3xl md:text-4xl font-light text-soft mt-2 tracking-tight">Six Sacred Traditions</h2>
+          <p class="inter text-sm text-slate-500 font-light mt-3">Curated hubs for study, practice, and consecrated artifacts.</p>
+        </div>
+        <a href="#" class="inter text-xs font-medium text-gold-300 uppercase tracking-widest hover:text-gold-500 transition-colors">View All →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Daily Insights -->
+  <section class="py-24 px-6 bg-ink-900 border-y border-gold-soft">
+    <div class="max-w-7xl mx-auto">
+      <div class="section-head mb-10">
+        <div>
+          <span class="kicker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 3v6m0 0l-3 3m3 3-3 3M3 12h6m0 0l3 3m-3 3 3-3"/></svg> Daily Cosmic Insights</span>
+          <h2 class="cormorant text-3xl md:text-4xl font-light text-soft mt-2 tracking-tight">Today's Celestial Alignment</h2>
+          <p class="inter text-sm text-slate-500 font-light mt-3">Calculated for New Delhi, IST • Source: Swiss Ephemeris</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Moon Phase</div>
+          <div class="cormorant text-xl font-medium text-soft">Waxing Gibbous</div>
+          <div class="inter text-sm text-slate-400 mt-2">68% illuminated • Rises 2:14 PM IST</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Nakshatra</div>
+          <div class="cormorant text-xl font-medium text-soft">Pushya</div>
+          <div class="inter text-sm text-slate-400 mt-2">Ruled by Saturn • Auspicious for beginnings</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Tithi</div>
+          <div class="cormorant text-xl font-medium text-soft">Shukla Tritiya</div>
+          <div class="inter text-sm text-slate-400 mt-2">Third lunar day • Good for new ventures</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-24 px-6" id="store">
+    <div class="max-w-7xl mx-auto">
+      <div class="section-head mb-10">
+        <div>
+          <span class="kicker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6H9a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm2-1h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1 1v1a1 1 0 0 0-1 1z"/></svg> Featured Offerings</span>
+          <h2 class="cormorant text-3xl md:text-4xl font-light text-soft mt-2 tracking-tight">The Sacred Treasury</h2>
+          <p class="inter text-sm text-slate-500 font-light mt-3">Consecrated items prepared under authentic astrological timing.</p>
+        </div>
+        <div class="hidden md:flex items-center gap-1.5 px-2 py-1.5 rounded border border-gold-muted bg-gold-300/05">
+          <button class="currency-btn" onclick="setCurrency('usd')">USD</button>
+          <button class="currency-btn active" onclick="setCurrency('inr')">INR</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Consultations Section (at bottom, before newsletter) -->
+  <section class="py-24 px-6 border-y border-gold-soft" id="consultations">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <h2 class="cormorant text-3xl md:text-4xl font-light text-soft mb-6 tracking-tight">Expert Consultations</h2>
+        <p class="inter text-lg text-slate-400 font-light leading-relaxed mb-8">
+          One-on-one Vedic astrology readings, ritual guidance, and spiritual counseling.<br>
+          Each session is scheduled under auspicious muhurta and delivered with discretion.
+        </p>
+        <ul class="space-y-4 mb-10">
+          <li class="flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-300/60 shrink-0 mt-[6px]"></span>
+            <span class="inter text-slate-300 font-light">Janam Kundli Reading — 60 min</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-300/60 shrink-0 mt-[6px]"></span>
+            <span class="inter text-slate-300 font-light">Dasha & Transit Analysis — 45 min</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-300/60 shrink-0 mt-[6px]"></span>
+            <span class="inter text-slate-300 font-light">Ritual Prescription & Sadhana — 30 min</span>
+          </li>
+        </ul>
+        <a href="#" class="btn-luxury">Book Consultation</a>
+      </div>
+      <div class="glass-panel-strong rounded-2xl p-8 border border-gold-soft/50">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-10 h-10 rounded-full bg-gold-300/10 flex items-center justify-center text-gold-300 font-bold text-xs">✦</div>
+          <div>
+            <div class="inter text-xs font-semibold text-slate-500 uppercase tracking-wider">Auspicious Timing</div>
+            <div class="inter text-sm text-soft font-medium">Next available muhurta: <span class="text-gold-300">Nov 3, 2026 • 6:14 AM IST</span></div>
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="border-b border-gold-soft/50 pb-4 last:border-0 last:pb-0">
+            <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Vedic Kundli Reading</div>
+            <div class="inter text-base text-soft font-medium">₹8,500 <span class="text-slate-500 text-sm font-normal">/ $102</span></div>
+          </div>
+          <div class="border-b border-gold-soft/50 pb-4 last:border-0 last:pb-0">
+            <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Dasha & Transit Analysis</div>
+            <div class="inter text-base text-soft font-medium">₹6,200 <span class="text-slate-500 text-sm font-normal">/ $75</span></div>
+          </div>
+          <div class="border-b border-gold-soft/50 pb-4 last:border-0 last:pb-0">
+            <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Ritual Prescription</div>
+            <div class="inter text-base text-soft font-medium">₹4,500 <span class="text-slate-500 text-sm font-normal">/ $54</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-20 px-6 border-y border-gold-soft">
+    <div class="max-w-3xl mx-auto text-center glass-panel-strong rounded-2xl p-10 md:p-16 border border-gold-soft">
+      <h2 class="cormorant text-3xl font-light text-soft mb-4">Join the Inner Circle</h2>
+      <p class="inter text-slate-400 font-light mb-8">Receive lunar calendar updates, new consecrated drops, and ritual guidance.</p>
+      <form class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+        <input type="email" placeholder="your@email.com" class="flex-1 px-5 py-3.5 rounded border border-gold-muted bg-ink-900/50 text-ivory placeholder-slate-500 focus:outline-none focus:border-gold-300 transition-colors inter text-sm">
+        <button type="submit" class="btn-luxury px-6">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 px-6 border-t border-gold-soft">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded border border-gold-muted flex items-center justify-center text-gold-300 text-[10px] font-bold brand-wordmark tracking-widest">TS</div>
+        <div class="brand-wordmark text-lg font-bold text-soft tracking-widest">Tattva<span class="text-gold-300">Sangam</span></div>
+      </div>
+      <p class="inter text-xs text-slate-500 font-light">
+        TattvaSangam. Luxury spiritual artifacts and consultations. Consecrated under authentic astrological timing.
+      </p>
+      <div class="flex items-center gap-5 text-xs text-slate-500 font-light uppercase tracking-wider">
+        <a href="#" class="hover:text-gold-300 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-gold-300 transition-colors">Terms</a>
+        <a href="#" class="hover:text-gold-300 transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="glass-panel-strong h-full flex flex-col border-l border-gold-soft">
+      <div class="p-6 border-b border-gold-soft/50 flex justify-between items-center">
+        <h3 class="cinzel text-lg font-semibold text-soft">Sacred Cart</h3>
+        <button onclick="closeCart()" class="w-7 h-7 rounded border border-gold-muted flex items-center justify-center text-slate-400 hover:text-gold-300 transition-colors">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto max-h-[60vh]" id="cartItems">
+        <div class="text-center py-10 text-slate-500 inter text-sm">Your cart is empty</div>
+      </div>
+      <div class="p-6 border-t border-gold-soft/50">
+        <div class="flex justify-between mb-2 inter text-sm text-slate-500">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="flex justify-between mb-6 inter text-sm text-soft font-medium">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="w-full btn-luxury py-3.5 mb-4">Proceed to Checkout</button>
+        <button onclick="closeCart()" class="w-full py-3 rounded border border-gold-muted bg-transparent text-gold-300 inter text-sm font-medium uppercase tracking-wider hover:bg-gold-400/10 transition-colors">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== STATE =====
+    let currency = 'inr';
+    const symbols = { inr: '₹', usd: '$' };
+
+    const categories = [
+      {
+        id: 'astrology',
+        name: 'Astrology',
+        desc: 'Vedic & Western birth charts, Nakshatra, Dasha, transits.',
+        cls: 'cat-astrology'
+      },
+      {
+        id: 'tantra',
+        name: 'Tantra',
+        desc: 'Shakta, Shaiva, Mantra, Yantra, meditation, rituals.',
+        cls: 'cat-tantra'
+      },
+      {
+        id: 'vastu',
+        name: 'Vastu Shastra',
+        desc: 'Home, office, and room harmony through sacred architecture.',
+        cls: 'cat-vastu'
+      },
+      {
+        id: 'tarot',
+        name: 'Tarot',
+        desc: 'Card spreads, readings, and the full card library.',
+        cls: 'cat-tarot'
+      },
+      {
+        id: 'witchcraft',
+        name: 'Witchcraft',
+        desc: 'Digital grimoire, moon calendar, herb and candle lore.',
+        cls: 'cat-witchcraft'
+      },
+      {
+        id: 'hoodoo',
+        name: 'Hoodoo',
+        desc: 'Rootwork, herbs, oils, mojo bags, and conjure tradition.',
+        cls: 'cat-hoodoo'
+      }
+    ];
+
+    const products = [
+      {
+        id: '1', name: 'Prosperity Spell Jar', category: 'Consecrated Spells',
+        priceInr: 4500, priceUsd: 54,
+        image: 'https://images.unsplash.com/photo-1602853877326-04e1498d6a57?w=600&q=80'
+      },
+      {
+        id: '2', name: 'Protection Ritual Kit', category: 'Consecrated Spells',
+        priceInr: 6800, priceUsd: 82,
+        image: 'https://images.unsplash.com/photo-1617167287967-27511307b260?w=600&q=80'
+      },
+      {
+        id: '3', name: 'Love Attraction Mojo', category: 'Consecrated Spells',
+        priceInr: 5500, priceUsd: 66,
+        image: 'https://images.unsplash.com/photo-1603019839679-058ba537f45e?w=600&q=80'
+      },
+      {
+        id: '4', name: 'Navaratna Nine-Gem Set', category: 'Planetary Talismans',
+        priceInr: 28500, priceUsd: 342,
+        image: 'https://images.unsplash.com/photo-1605086737763-7a8925e2a6c2?w=600&q=80'
+      },
+      {
+        id: '5', name: '5-Mukhi Rudraksha Mala', category: 'Planetary Talismans',
+        priceInr: 3200, priceUsd: 38,
+        image: 'https://images.unsplash.com/photo-1588883704700-9778e2356654?w=600&q=80'
+      },
+      {
+        id: '6', name: 'Sacred Frankincense Bundle', category: 'Sacred Incense',
+        priceInr: 1800, priceUsd: 22,
+        image: 'https://images.unsplash.com/photo-1603019839679-058ba537f45e?w=600&q=80'
+      }
+    ];
+
+    let cart = [];
+
+    function formatPrice(inr, usd) {
+      if (currency === 'inr') return `₹${inr.toLocaleString('en-IN')}`;
+      return `$${usd.toLocaleString('en-US')}`;
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = categories.map(c => `
+        <article class="glass-panel rounded-2xl overflow-hidden hairline-gold-hover ${c.cls} group cursor-pointer">
+          <div class="relative h-64 overflow-hidden">
+            <div class="w-full h-full bg-ink-800/50 flex items-center justify-center">
+              <span class="accent-dot w-3 h-3 rounded-full"></span>
+            </div>
+            <div class="absolute inset-0 bg-black/30"></div>
+          </div>
+          <div class="p-8">
+            <div class="inter text-[10px] font-bold uppercase tracking-wider text-gold-300 mb-2">${c.name.toUpperCase()}</div>
+            <h3 class="cormorant text-2xl font-light text-soft mb-3 tracking-tight">${c.name}</h3>
+            <p class="inter text-sm text-slate-400 font-light leading-relaxed mb-6">${c.desc}</p>
+            <a href="#" class="inter text-xs font-medium text-gold-300 hover:text-gold-500 transition-colors inline-flex items-center gap-1">Explore <span>→</span></a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map(p => `
+        <article class="glass-panel rounded-2xl overflow-hidden flex flex-col hairline-gold-hover">
+          <div class="relative aspect-[4/5] overflow-hidden bg-ink-900">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute top-4 left-4">
+              <span class="inter text-[10px] font-bold uppercase tracking-wider text-gold-300 bg-black/60 backdrop-blur px-2 py-1 rounded border border-gold-muted/50">Featured</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="inter text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">${p.category}</div>
+            <h3 class="cormorant text-xl font-light text-soft mb-3 tracking-tight leading-tight">${p.name}</h3>
+            <div class="mt-auto pt-4 border-t border-gold-soft/50 flex items-baseline gap-2">
+              <span class="cormorant text-lg font-medium text-soft">${formatPrice(p.priceInr, p.priceUsd)}</span>
+            </div>
+          </div>
+          <button onclick="addToCart('${p.id}')" class="w-full py-3 border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-400/10 hover:text-gold-500 transition-colors">
+            Add to Treasury
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...p, qty: 1 });
+      updateCart();
+      openCart();
+    }
+
+    function updateCart() {
+      const itemsEl = document.getElementById('cartItems');
+      const subEl = document.getElementById('cartSubtotal');
+      const totalEl = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="text-center py-10 text-slate-500 inter text-sm">Your cart is empty</div>';
+        subEl.textContent = formatPrice(0, 0);
+        totalEl.textContent = formatPrice(0, 0);
+      } else {
+        const subtotalInr = cart.reduce((s, i) => s + i.priceInr * i.qty, 0);
+        const subtotalUsd = cart.reduce((s, i) => s + i.priceUsd * i.qty, 0);
+        itemsEl.innerHTML = cart.map(i => `
+          <div class="flex gap-4 mb-6 items-start">
+            <img src="${i.image}" alt="${i.name}" class="w-16 h-20 rounded object-cover border border-gold-muted/50 flex-shrink-0">
+            <div class="flex-1">
+              <div class="inter text-sm font-medium text-soft">${i.name}</div>
+              <div class="inter text-xs text-slate-500 mt-1">${formatPrice(i.priceInr, i.priceUsd)}</div>
+              <div class="flex items-center gap-3 mt-3">
+                <button onclick="removeFromCart('${i.id}')" class="text-gold-400 hover:text-gold-300 inter text-xs font-bold uppercase tracking-wider">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        subEl.textContent = formatPrice(subtotalInr, subtotalUsd);
+        totalEl.textContent = formatPrice(subtotalInr, subtotalUsd);
+      }
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCart();
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function setCurrency(c) {
+      currency = c;
+      document.getElementById('curUSD').classList.toggle('active', c === 'usd');
+      document.getElementById('curINR').classList.toggle('active', c === 'inr');
+      renderProducts();
+      updateCart();
+    }
+
+    document.getElementById('cartBtnDesktop').addEventListener('click', (e) => { e.preventDefault(); openCart(); });
+
+    // Init
+    renderCategories();
+    renderProducts();
+    updateCart();
+
+    // Navbar scroll shadow
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('shadow-luxury', window.scrollY > 20);
+    });
+  </script>
+</body>
+</html>

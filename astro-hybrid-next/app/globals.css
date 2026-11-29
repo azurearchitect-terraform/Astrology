@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== TattvaSangam Design Tokens ===== */
+:root {
+  --ink-950: #080B18;
+  --ink-900: #0e1320;
+  --surface: #10182D;
+  --gold-300: #D4B477;
+  --gold-400: #B18B4D;
+  --ivory: #F1E9D8;
+  --soft: #F8F6F0;
+  --slate-400: #A8A9B3;
+  --slate-500: #8e9099;
+  --purple-400: #8C80B7;
+}
+
+.dark {
+  --bg-primary: #080B18;
+  --bg-card: #10182D;
+  --text-primary: #F1E9D8;
+  --text-secondary: #A8A9B3;
+  --border-color: rgba(177, 139, 77, 0.35);
+  --gold-300: #D4B477;
+}
+
+body {
+  background-color: var(--bg-primary, #080B18);
+  color: var(--text-primary, #F1E9D8);
+  min-height: 100vh;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Text selection - gold highlight */
+::selection {
+  background: #D4B477;
+  color: #080B18;
+}
+::-moz-selection {
+  background: #D4B477;
+  color: #080B18;
+}
+
+/* Selective glassmorphism */
+.glass-panel {
+  background: rgba(16, 24, 45, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(177, 139, 77, 0.35);
+}
+.glass-panel-strong {
+  background: rgba(16, 24, 45, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(177, 139, 77, 0.45);
+}
+
+/* Gold hairline borders */
+.hairline-gold {
+  border: 1px solid rgba(177, 139, 77, 0.35);
+}
+.hairline-gold-hover {
+  border: 1px solid rgba(177, 139, 77, 0.35);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hairline-gold-hover:hover {
+  border-color: rgba(212, 180, 119, 0.6);
+}
+
+/* Luxury shadows */
+.shadow-luxury {
+  box-shadow: 0 1px 0 rgba(212, 180, 119, 0.15);
+}
+.shadow-luxury-hover {
+  box-shadow: 0 1px 0 rgba(212, 180, 119, 0.35), 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Currency button */
+.currency-btn {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(177, 139, 77, 0.35);
+  color: #A8A9B3;
+  background: transparent;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+.currency-btn.active {
+  border-color: rgba(212, 180, 119, 0.55);
+  color: #D4B477;
+  background: rgba(212, 180, 119, 0.05);
+}
+
+/* Section heading pattern */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(212, 180, 119, 0.08);
+  border: 1px solid rgba(212, 180, 119, 0.25);
+  color: #D4B477;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Font utility classes */
+.font-cormorant {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', serif;
+}
+.font-cinzel {
+  font-family: var(--font-cinzel), 'Cinzel', serif;
+}
+.font-inter {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2233;
+  border: 1px solid #242e44;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #242e44;
+}
+
+/* Print-Ready PDF Stylesheet */
+@media print {
+  header,
+  nav,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 11pt !important;
+  }
+
+  .glass-panel {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem !important;
+  }
+
+  svg {
+    max-width: 340px !important;
+    margin: 0 auto;
+    page-break-inside: avoid;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
