@@ -15,11 +15,12 @@ export default function CityAutocomplete({
   value,
   onChange,
   error,
-  placeholder = 'Search birth city (e.g., Surat, Mumbai, London)...',
+  placeholder = 'Start typing a city',
 }: CityAutocompleteProps) {
   const [query, setQuery] = useState(value || '');
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [autoLocating, setAutoLocating] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -27,6 +28,25 @@ export default function CityAutocomplete({
   useEffect(() => {
     setQuery(value || '');
   }, [value]);
+
+  // Auto-fetch user's location on mount
+  useEffect(() => {
+    if (!navigator.geolocation) return;
+    setAutoLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        const closest = findClosestCity(latitude, longitude);
+        setQuery(closest.name);
+        onChange(closest.name, closest);
+        setAutoLocating(false);
+      },
+      () => {
+        setAutoLocating(false);
+      },
+      { enableHighAccuracy: false, timeout: 5000 },
+    );
+  }, []);
 
   // Filter cities based on query
   const filteredCities = query.trim()
@@ -38,12 +58,25 @@ export default function CityAutocomplete({
       ).slice(0, 8)
     : POPULAR_CITIES.slice(0, 8);
 
+  // Find closest city from lat/lng
+  const findClosestCity = (lat: number, lng: number): City => {
+    let closest = POPULAR_CITIES[0];
+    let minDist = Infinity;
+    for (const c of POPULAR_CITIES) {
+      const d = Math.sqrt((c.lat - lat) ** 2 + (c.lon - lng) ** 2);
+      if (d < minDist) {
+        minDist = d;
+        closest = c;
+      }
+    }
+    return closest;
+  };
+
   // Close dropdown on click outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
-        // On blur, auto-resolve city if text exists
         if (query.trim()) {
           const resolved = findCityOrFallback(query);
           onChange(resolved.name, resolved);
@@ -70,10 +103,10 @@ export default function CityAutocomplete({
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelectedIndex(prev => (prev + 1) % filteredCities.length);
+      setSelectedIndex((prev) => (prev + 1) % filteredCities.length);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setSelectedIndex(prev => (prev - 1 + filteredCities.length) % filteredCities.length);
+      setSelectedIndex((prev) => (prev - 1 + filteredCities.length) % filteredCities.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (filteredCities[selectedIndex]) {
@@ -104,7 +137,7 @@ export default function CityAutocomplete({
           ref={inputRef}
           type="text"
           value={query}
-          onChange={e => {
+          onChange={(e) => {
             setQuery(e.target.value);
             setIsOpen(true);
             setSelectedIndex(0);
@@ -114,7 +147,7 @@ export default function CityAutocomplete({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`w-full pl-10 pr-16 py-3.5 rounded-xl border bg-surface/90 backdrop-blur-sm text-soft inter text-sm font-light placeholder-slate-400/80 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
+          className={`w-full pl-10 pr-16 py-3.5 rounded-xl border bg-surface/90 backdrop-blur-sm text-soft inter text-sm font-light placeholder-slate-600/60 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
             error ? 'border-red-500/50' : 'border-gold-muted'
           }`}
           autoComplete="off"
@@ -145,10 +178,10 @@ export default function CityAutocomplete({
         </p>
       )}
 
-      {/* Dropdown menu */}
+      {/* Dropdown menu - solid color background */}
       {isOpen && (
-        <div className="absolute z-50 left-0 right-0 mt-1.5 rounded-xl border border-gold-muted bg-surface/90 backdrop-blur-xl shadow-luxury overflow-hidden max-h-64 overflow-y-auto">
-          <div className="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-gold-300 bg-gold-400/5 border-b border-gold-muted/30 flex justify-between items-center">
+        <div className="absolute z-50 left-0 right-0 mt-1.5 rounded-xl border border-gold-muted bg-surface/95 backdrop-blur-md shadow-luxury overflow-hidden max-h-64 overflow-y-auto">
+          <div className="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-gold-300 bg-gold-400/10 border-b border-gold-muted/30 flex justify-between items-center">
             <span>{query.trim() ? 'Matching Cities' : 'Popular Cities'}</span>
             <span className="text-gold-400 font-medium">Auto-populates Lat/Lon/TZ</span>
           </div>
@@ -158,7 +191,7 @@ export default function CityAutocomplete({
               return (
                 <div
                   key={`${city.name}-${city.state}-${city.country}`}
-                  onMouseDown={e => {
+                  onMouseDown={(e) => {
                     e.preventDefault();
                     handleSelect(city);
                   }}
@@ -190,7 +223,7 @@ export default function CityAutocomplete({
           ) : (
             <div
               className="px-4 py-3 text-sm text-slate-500 font-light cursor-pointer hover:bg-gold-400/5 hover:text-gold-300 transition-colors"
-              onMouseDown={e => {
+              onMouseDown={(e) => {
                 e.preventDefault();
                 const custom = findCityOrFallback(query);
                 handleSelect(custom);
