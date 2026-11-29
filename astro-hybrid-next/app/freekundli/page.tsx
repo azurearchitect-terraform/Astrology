@@ -213,7 +213,7 @@ export default function FreeKundliPage() {
                       }
                     }}
                     placeholder="Enter full name"
-                    className={`w-full px-4 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-600 focus:outline-none focus:border-gold-strong transition-colors ${
+                    className={`w-full pl-10 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-400 focus:outline-none focus:border-gold-strong transition-colors ${
                       errors.name ? 'border-red-500/50' : 'border-gold-muted'
                     }`}
                   />
@@ -273,7 +273,7 @@ export default function FreeKundliPage() {
                           });
                         }
                       }}
-                      className={`w-full px-4 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-600 focus:outline-none focus:border-gold-strong transition-colors ${
+                      className={`w-full pl-10 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-400 focus:outline-none focus:border-gold-strong transition-colors ${
                         errors.birthDate ? 'border-red-500/50' : 'border-gold-muted'
                       }`}
                     />
@@ -304,7 +304,7 @@ export default function FreeKundliPage() {
                           });
                         }
                       }}
-                      className={`w-full px-4 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-600 focus:outline-none focus:border-gold-strong transition-colors ${
+                      className={`w-full pl-10 py-3 rounded-xl border bg-surface/50 text-soft inter text-sm font-light placeholder-slate-400 focus:outline-none focus:border-gold-strong transition-colors ${
                         errors.birthTime ? 'border-red-500/50' : 'border-gold-muted'
                       }`}
                     />
