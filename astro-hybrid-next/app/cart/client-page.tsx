@@ -80,7 +80,7 @@ export default function CartPageClient() {
               </p>
               <Link
                 href="/shop"
-                className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-400/10 hover:text-gold-500 transition-colors"
+                className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors"
               >
                 Browse the Sacred Store
               </Link>
@@ -132,7 +132,7 @@ export default function CartPageClient() {
                       <div className="flex items-center border border-gold-muted rounded-xl overflow-hidden">
                         <button
                           onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                          className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                          className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:text-gold-500 transition-colors"
                         >
                           −
                         </button>
@@ -141,7 +141,7 @@ export default function CartPageClient() {
                         </span>
                         <button
                           onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                          className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                          className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:text-gold-500 transition-colors"
                         >
                           +
                         </button>
@@ -212,14 +212,14 @@ export default function CartPageClient() {
                 <button
                   onClick={handleCheckout}
                   disabled={checkingOut}
-                  className="w-full py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {checkingOut ? 'Proceeding to Sacred Checkout...' : 'Proceed to Checkout'}
                 </button>
 
                 <button
                   onClick={clearCart}
-                  className="mt-4 w-full py-3 rounded border border-gold-muted bg-transparent text-slate-500 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                  className="mt-4 w-full py-3 rounded border border-gold-muted bg-transparent text-slate-500 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:text-gold-500 transition-colors"
                 >
                   Clear Cart
                 </button>

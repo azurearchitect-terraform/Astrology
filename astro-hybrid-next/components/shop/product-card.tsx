@@ -60,7 +60,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
       <button
         onClick={handleAddToCart}
-        className="w-full py-3 border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-400/10 hover:text-gold-500 transition-colors"
+        className="w-full py-3 border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors"
       >
         {added ? 'Added' : 'Add to Treasury'}
       </button>

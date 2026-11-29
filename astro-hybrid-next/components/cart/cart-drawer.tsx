@@ -76,7 +76,7 @@ export default function CartDrawer() {
               <p className="inter text-sm text-slate-500 font-light">Your cart is empty.</p>
               <Link
                 href="/shop"
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-xl border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors"
+                className="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-xl border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors"
               >
                 Browse Store
               </Link>
@@ -126,7 +126,7 @@ export default function CartDrawer() {
                       <div className="flex items-center gap-2 mt-2">
                         <button
                           onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                          className="w-6 h-6 rounded border border-gold-muted flex items-center justify-center text-[10px] text-slate-400 hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                          className="w-6 h-6 rounded border border-gold-muted flex items-center justify-center text-[10px] text-slate-400 hover:text-gold-300 hover:text-gold-500 transition-colors"
                         >
                           −
                         </button>
@@ -135,7 +135,7 @@ export default function CartDrawer() {
                         </span>
                         <button
                           onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                          className="w-6 h-6 rounded border border-gold-muted flex items-center justify-center text-[10px] text-slate-400 hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                          className="w-6 h-6 rounded border border-gold-muted flex items-center justify-center text-[10px] text-slate-400 hover:text-gold-300 hover:text-gold-500 transition-colors"
                         >
                           +
                         </button>
@@ -183,14 +183,14 @@ export default function CartDrawer() {
               <button
                 onClick={handleCheckout}
                 disabled={checkingOut}
-                className="w-full py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {checkingOut ? 'Proceeding...' : 'Proceed to Checkout'}
               </button>
 
               <button
                 onClick={clearCart}
-                className="mt-3 w-full py-2.5 rounded-xl border border-gold-muted bg-transparent text-slate-500 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                className="mt-3 w-full py-2.5 rounded-xl border border-gold-muted bg-transparent text-slate-500 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:text-gold-500 transition-colors"
               >
                 Clear Cart
               </button>

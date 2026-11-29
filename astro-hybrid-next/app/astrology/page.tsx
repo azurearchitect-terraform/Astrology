@@ -36,7 +36,7 @@ export default function AstrologyPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="#planetary-hours"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover"
             >
               Planetary Hour Calculator
               <Compass className="w-4 h-4" />
@@ -95,7 +95,7 @@ export default function AstrologyPage() {
                 key={item.title}
                 className="glass-panel rounded-2xl p-8 border-gold-muted hover:border-gold-strong transition-colors group"
               >
-                <div className="w-10 h-10 rounded-full bg-gold-300/10 flex items-center justify-center mb-6 group-hover:bg-gold-300 group-hover:text-ink-950 transition-colors">
+                <div className="w-10 h-10 rounded-full bg-gold-300/10 flex items-center justify-center mb-6 group-hover:text-gold-500 transition-colors">
                   <item.icon className="w-5 h-5 text-gold-300 group-hover:text-ink-950 transition-colors" />
                 </div>
                 <h3 className="cormorant text-xl font-light text-soft mb-3 tracking-tight">
@@ -153,7 +153,7 @@ export default function AstrologyPage() {
             </p>
             <Link
               href="/learn"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover"
             >
               Book a Consultation
               <ArrowRight className="w-4 h-4" />

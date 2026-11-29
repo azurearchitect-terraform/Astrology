@@ -158,7 +158,7 @@ export default function ProductDetailClient({
                   <div className="flex items-center border border-gold-muted rounded-xl overflow-hidden">
                     <button
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                      className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:text-gold-500 transition-colors"
                     >
                       −
                     </button>
@@ -171,7 +171,7 @@ export default function ProductDetailClient({
                     />
                     <button
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:bg-gold-300/10 transition-colors"
+                      className="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-gold-300 hover:text-gold-500 transition-colors"
                     >
                       +
                     </button>
@@ -180,7 +180,7 @@ export default function ProductDetailClient({
 
                 <button
                   onClick={handleAddToCart}
-                  className="flex-1 sm:w-auto py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+                  className="flex-1 sm:w-auto py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover"
                 >
                   {addedToast ? (
                     <>

@@ -85,16 +85,16 @@ export default function Navbar() {
         {/* Header Utilities */}
         <div className="flex items-center gap-3">
           {/* Currency Dropdown */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2 group">
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value as Currency)}
-              className="text-xs font-medium uppercase tracking-widest text-slate-400 bg-transparent border-none focus:ring-0 cursor-pointer hover:text-gold-300 transition-colors appearance-none"
+              className="text-xs font-medium uppercase tracking-widest text-gold-300 bg-transparent border border-gold-muted rounded-lg px-3 py-1.5 focus:ring-0 cursor-pointer hover:text-gold-500 hover:text-gold-500 transition-colors appearance-none group-hover:border-gold-strong"
             >
               <option value="inr">INR</option>
               <option value="usd">USD</option>
             </select>
-            <ChevronDown className="w-3 h-3 text-slate-500" />
+            <ChevronDown className="w-3 h-3 text-gold-400 group-hover:text-gold-300" />
           </div>
 
           {/* Cart Icon Only */}

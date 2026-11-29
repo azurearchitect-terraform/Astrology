@@ -427,7 +427,7 @@ export default function HomePage() {
                   className={`px-4 py-2 rounded-xl text-xs font-medium uppercase tracking-wider whitespace-nowrap flex items-center gap-2 transition-all ${
                     selectedZodiac.id === z.id
                       ? 'bg-gold-400/20 text-gold-300 border border-gold-muted shadow-luxury'
-                      : 'text-slate-500 border border-gold-muted/50 hover:border-gold-strong hover:text-gold-300 hover:bg-gold-300/10'
+                      : 'text-slate-500 border border-gold-muted/50 hover:border-gold-strong hover:text-gold-300 hover:text-gold-500'
                   }`}
                 >
                   <span className="text-sm">{z.glyph}</span>
@@ -488,7 +488,7 @@ export default function HomePage() {
                 </div>
                 <Link
                   href="/freekundli"
-                  className="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-xl border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors"
+                  className="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-xl border border-gold-muted bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors"
                 >
                   Calculate {selectedZodiac.sign} Chart
                   <ArrowRight className="w-3 h-3" />
@@ -538,7 +538,7 @@ export default function HomePage() {
                     onClick={toggleBreath}
                     className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md ${
                       breathActive
-                        ? 'bg-gold-400/20 hover:bg-gold-400 text-gold-300 border border-gold-muted'
+                        ? 'bg-gold-400/20 text-gold-300 border border-gold-muted'
                         : 'bg-transparent text-slate-500 border border-gold-muted/50 hover:text-gold-300 hover:border-gold-strong'
                     }`}
                   >
@@ -677,7 +677,7 @@ export default function HomePage() {
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md ${
                   isAudioPlaying
                     ? 'bg-slate-600/50 hover:bg-slate-500 text-gold-400 border border-gold-muted'
-                    : 'border border-gold-strong bg-transparent text-gold-300 hover:bg-gold-300 hover:text-ink-950 shadow-luxury'
+                    : 'border border-gold-strong bg-transparent text-gold-300 hover:text-gold-500 hover:border-gold-strong shadow-luxury'
                 }`}
               >
                 {isAudioPlaying ? (

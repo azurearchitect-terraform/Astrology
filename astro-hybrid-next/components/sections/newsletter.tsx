@@ -34,7 +34,7 @@ export default function NewsletterSection() {
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+                  className="px-6 py-3 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover"
                 >
                   Subscribe
                 </button>

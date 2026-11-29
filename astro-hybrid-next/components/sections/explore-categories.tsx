@@ -64,7 +64,7 @@ export default function ExploreCategoriesSection() {
               className="group relative block"
             >
               <div className="glass-panel rounded-2xl p-8 text-center border-gold-muted hover:border-gold-strong transition-colors cursor-pointer">
-                <div className="w-12 h-12 rounded-full bg-gold-300/10 flex items-center justify-center mx-auto mb-6 group-hover:bg-gold-300 group-hover:text-ink-950 transition-colors">
+                <div className="w-12 h-12 rounded-full bg-gold-300/10 flex items-center justify-center mx-auto mb-6 group-hover:text-gold-500 transition-colors">
                   <span className={`${cat.color} text-lg font-bold`}>
                     {cat.icon}
                   </span>
