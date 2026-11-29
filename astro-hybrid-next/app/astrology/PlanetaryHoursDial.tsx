@@ -76,7 +76,7 @@ export default function PlanetaryHoursDial() {
   const planetInfo = PLANETARY_HOUR_SIGNIFICATIONS[activePlanet.name];
 
   return (
-    <div className="rounded-2xl border p-6 sm:p-8 bg-gradient-to-br from-white/90 via-amber-50/40 to-white/90 dark:from-[#0B192C]/90 dark:via-[#060B12] dark:to-[#0B192C]/90 border-amber-300/80 dark:border-[#D4AF37]/30 shadow-md">
+    <div className="rounded-2xl border p-6 sm:p-8 bg-gradient-to-br from-white/90 via-gold-300/10 to-white/90 dark:from-[#0B192C]/90 dark:via-[#080B18]/60 dark:to-[#0B192C]/90 border-gold-muted dark:border-gold-muted shadow-luxury">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-amber-200/80 dark:border-stone-800 gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-amber-100 dark:bg-[#1E3E62]/60 text-amber-900 dark:text-[#F5E7B2] border border-amber-300 dark:border-[#D4AF37]/30 mb-2">
@@ -98,7 +98,7 @@ export default function PlanetaryHoursDial() {
             onClick={() => setIsDiurnal(true)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               isDiurnal
-                ? 'bg-amber-500 text-white shadow-xs'
+                ? 'bg-gold-400/20 text-gold-300 border border-gold-muted shadow-luxury'
                 : 'text-slate-600 dark:text-stone-400 hover:text-slate-900'
             }`}
           >
@@ -143,8 +143,8 @@ export default function PlanetaryHoursDial() {
                 onClick={() => setSelectedDay(d.id)}
                 className={`px-2.5 py-2 rounded-xl text-xs font-semibold transition-all border text-center ${
                   selectedDay === d.id
-                    ? 'bg-amber-600 dark:bg-[#D4AF37] text-white dark:text-[#060B12] border-amber-700 dark:border-[#D4AF37] shadow-xs'
-                    : 'bg-white/80 dark:bg-stone-900/60 text-slate-700 dark:text-stone-300 border-slate-200 dark:border-stone-800 hover:border-amber-400'
+                    ? 'bg-gold-400/20 text-gold-300 border border-gold-muted shadow-luxury'
+                    : 'bg-white/80 dark:bg-stone-900/60 text-slate-700 dark:text-stone-300 border-slate-200 dark:border-stone-800 hover:border-gold-muted'
                 }`}
               >
                 {d.label}
