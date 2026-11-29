@@ -114,7 +114,7 @@ export default function CityAutocomplete({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className={`w-full pl-10 pr-16 py-3.5 rounded-xl border bg-[rgba(2,6,10,0.6)] text-soft inter text-sm font-light placeholder-slate-400/80 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
+          className={`w-full pl-10 pr-16 py-3.5 rounded-xl border bg-surface/90 backdrop-blur-sm text-soft inter text-sm font-light placeholder-slate-400/80 focus:outline-none focus:border-gold-strong focus:bg-surface transition-colors caret-gold-400 ${
             error ? 'border-red-500/50' : 'border-gold-muted'
           }`}
           autoComplete="off"

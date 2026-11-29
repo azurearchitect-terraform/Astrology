@@ -178,19 +178,16 @@ export default function FreeKundliPage() {
       <section className="px-6 sm:px-8 lg:px-12 pb-32">
         <div className="max-w-3xl mx-auto">
           {/* Premium Form Panel */}
-          <div className="relative rounded-3xl border border-gold-muted/50 bg-surface/60 backdrop-blur-xl p-1 sm:p-0 shadow-luxury">
+          <div className="relative rounded-3xl border border-gold-muted bg-surface/90 backdrop-blur-xl p-1 sm:p-0 shadow-luxury">
             {/* Top decorative accent */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
 
             <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-8">
               {/* Header */}
               <div className="mb-6 text-center">
-                <div className="flex items-center justify-center gap-2 mb-3">
-                  <Compass className="w-4 h-4 text-gold-400" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-gold-300 bg-gold-300/10 px-3 py-1 rounded-full border border-gold-muted/30">
-                    Birth Chart Calculator
-                  </span>
-                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-gold-400 bg-gold-300/10 px-3 py-1 rounded-full border border-gold-muted/30">
+                  Birth Chart Calculator
+                </span>
                 <h2 className="cormorant text-xl sm:text-2xl font-light text-soft mb-2 tracking-tight">
                   Your Birth Details
                 </h2>
@@ -457,11 +454,11 @@ export default function FreeKundliPage() {
                 )}
               </div>
 
-              {/* Submit CTA Button - Premium Gradient */}
+              {/* Submit CTA Button - Premium Gold Gradient */}
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 rounded-xl border border-gold-strong bg-gradient-to-r from-gold-400/10 via-transparent to-gold-400/10 text-gold-300 inter text-xs font-medium uppercase tracking-wider shadow-luxury hover:bg-gold-400/20 hover:text-gold-500 hover:border-gold-strong transition-colors disabled:opacity-50 disabled:cursor-not-allowed caret-gold-400"
+                className="w-full py-4 rounded-xl border border-gold-strong bg-gradient-to-r from-gold-400 via-amber-500 to-gold-400 text-ink-950 inter text-xs font-bold uppercase tracking-wider shadow-luxury hover:shadow-luxury-hover disabled:opacity-50 disabled:cursor-not-allowed caret-gold-400"
               >
                 {submitting ? (
                   <>
