@@ -74,7 +74,7 @@ export default function ConsultationsSection() {
                 {consult.description}
               </p>
               <Link
-                href="/shop/kundli-consultation"
+                href="/consultation?service=kundli-consultation"
                 className="inter text-xs font-medium text-gold-400 uppercase tracking-wider hover:text-gold-300 inline-flex items-center gap-1 transition-colors"
               >
                 Book Consultation

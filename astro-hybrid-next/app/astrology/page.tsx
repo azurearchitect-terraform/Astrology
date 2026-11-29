@@ -152,7 +152,7 @@ export default function AstrologyPage() {
               Submit your natal query, electional timing request, or talismanic blueprint petition to receive an authentic Hermetic reading.
             </p>
             <Link
-              href="/learn"
+              href="/consultation?service=kundli-consultation"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover"
             >
               Book a Consultation

@@ -152,7 +152,7 @@ export default function SpiritualItemsPage() {
               Submit your astrological birth data or specific spiritual intention to receive a personalized consecration prescription.
             </p>
             <Link
-              href="/learn"
+              href="/consultation?service=custom-consecration"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:text-gold-500 hover:border-gold-strong transition-colors shadow-luxury hover:shadow-luxury-hover"
             >
               Book a Consultation
