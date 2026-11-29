@@ -125,7 +125,7 @@ function BasicDetailPageContent() {
       <Navbar />
 
       {/* Header Profile Ribbon */}
-      <section className="border-b border-gold-muted bg-surface/40 backdrop-blur-sm p-4 sm:p-6">
+      <section className="pt-20 sm:pt-24 pb-6 border-b border-gold-muted bg-surface/40 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-xl border border-gold-muted bg-[rgba(2,6,10,0.8)] flex items-center justify-center text-gold-300 font-bold text-lg shadow-luxury">
@@ -175,7 +175,7 @@ function BasicDetailPageContent() {
       </section>
 
       {/* Navigation Tab Bar */}
-      <div className="border-b border-gold-muted bg-surface/50 sticky top-14 z-40">
+      <div className="border-b border-gold-muted bg-surface/50 sticky top-16 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex overflow-x-auto space-x-1 py-2 scrollbar-none">
             {tabs.map((tab) => {
