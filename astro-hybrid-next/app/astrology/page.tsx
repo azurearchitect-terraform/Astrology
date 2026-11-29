@@ -1,226 +1,166 @@
 import React from 'react';
 import Link from 'next/link';
-import { Compass, Sparkles, Sun, Moon, Clock, ArrowRight, ShieldCheck, Star } from 'lucide-react';
-import Navbar from '../../components/Navbar';
-import PillarHero from '../../components/sanctuary/PillarHero';
-import SubsectionCard from '../../components/sanctuary/SubsectionCard';
-import PillarExplorer from '../../components/sanctuary/PillarExplorer';
-import InquiryForm from '../../components/sanctuary/InquiryForm';
+import { Compass, Sun, Moon, Clock, ArrowRight } from 'lucide-react';
+import Navbar from '../../components/layout/navbar';
 import PlanetaryHoursDial from './PlanetaryHoursDial';
-import AstrologyHoroscopeKundliHub from '../../components/sanctuary/AstrologyHoroscopeKundliHub';
 
 export const metadata = {
-  title: 'Astrology Sanctuary | All Types of Horoscopes & Kundli, Natal Angles & Septenary',
-  description: 'Explore all types of Horoscopes (Daily, Love, Career, Spiritual) and Kundli (Janam, Navamsha D9, Chandra, Surya, Shadbala, Dasha), classical Hermetic astrology, and the seven classical spheres.',
+  title: 'Astrology | Horoscopes, Kundli & Planetary Hours — TattvaSangam',
+  description: 'Classical Vedic astrology, horoscopes, Kundli charts, and planetary hour calculations. Where Ancient Wisdom Meets Cosmic Consciousness.',
 };
 
 export default function AstrologyPage() {
-  const themeConfig = {
-    badgeBg: 'bg-amber-100/90 dark:bg-[#1E3E62]/40',
-    badgeText: 'text-amber-900 dark:text-[#F5E7B2]',
-    badgeBorder: 'border-amber-300/80 dark:border-[#D4AF37]/30',
-    accentGradient: 'from-amber-600 via-[#D4AF37] to-amber-700 dark:from-[#F5E7B2] dark:via-[#D4AF37] dark:to-amber-500',
-    quoteBorder: 'border-amber-300 dark:border-[#D4AF37]/30',
-    quoteBg: 'bg-white/80 dark:bg-[#0B192C]/70',
-    primaryBtnBg: 'bg-amber-600 dark:bg-[#D4AF37]',
-    primaryBtnHover: 'hover:bg-amber-700 dark:hover:bg-[#F5E7B2]',
-    primaryBtnText: 'text-white dark:text-[#060B12]',
-    secondaryBtnBorder: 'border-amber-300 dark:border-[#D4AF37]/40',
-    secondaryBtnHover: 'hover:bg-amber-100/60 dark:hover:bg-[#1E3E62]/50',
-    ambientGlow: 'bg-amber-400/20 dark:bg-[#1E3E62]/40',
-  };
-
-  const cardTheme = {
-    accentBorder: 'border-amber-200/80 dark:border-[#1E3E62]/80',
-    accentBg: 'bg-white/70 dark:bg-[#0B192C]/50',
-    accentText: 'text-amber-800 dark:text-[#F5E7B2]',
-    iconBg: 'bg-amber-100/90 dark:bg-[#1E3E62]/50',
-    iconColor: 'text-amber-700 dark:text-[#D4AF37]',
-  };
-
-  const explorerTheme = {
-    activeTabBg: 'bg-amber-600 dark:bg-[#D4AF37]',
-    activeTabText: 'text-white dark:text-[#060B12]',
-    cardBg: 'bg-white/90 dark:bg-[#0B192C]/80',
-    cardBorder: 'border-amber-300/80 dark:border-[#D4AF37]/30',
-    badgeBg: 'bg-amber-100 dark:bg-[#1E3E62]/50',
-    badgeText: 'text-amber-900 dark:text-[#F5E7B2]',
-    highlightBorder: 'border-amber-500 dark:border-[#D4AF37]',
-  };
-
-  const formTheme = {
-    formBg: 'bg-white/80 dark:bg-[#0B192C]/70',
-    formBorder: 'border-amber-300/80 dark:border-[#D4AF37]/30',
-    accentBtnBg: 'bg-amber-600 dark:bg-[#D4AF37]',
-    accentBtnHover: 'hover:bg-amber-700 dark:hover:bg-[#F5E7B2]',
-    accentBtnText: 'text-white dark:text-[#060B12]',
-    focusRing: 'focus:ring-amber-500 dark:focus:ring-[#D4AF37]',
-  };
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFBF5] dark:bg-[#060B12] text-slate-900 dark:text-[#EBF2F7] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#080B18] text-[#F1E9D8] font-sans antialiased selection:bg-gold-400 selection:text-ink-950">
       <Navbar />
 
-      {/* Pillar Hero */}
-      <PillarHero
-        pillarId="astrology"
-        traditionBadge="Pillar I • Classical & Hermetic Celestial Architecture"
-        badgeIcon={Compass}
-        title="Celestial Geometry &"
-        titleAccent="The Architecture of Fate"
-        leadParagraph="Before astrology became commercial tabloid fortune-telling, it was the supreme mathematical science of antiquity—the Hermetic language through which the revolving celestial spheres projected archetype, temperament, and Kairos into the mortal realm."
-        citationText="The soul is an ethereal circle whose center is everywhere and whose circumference is touched by the planetary spheres. The stars impel; they do not compel."
-        citationSource="Claudius Ptolemy, Tetrabiblos & Corpus Hermeticum Lib. XI"
-        primaryCtaLabel="Inspect Classical Septenary"
-        primaryCtaHref="#explorer"
-        secondaryCtaLabel="Schedule Natal Consultation"
-        secondaryCtaHref="#inquiry"
-        themeConfig={themeConfig}
-      />
+      {/* Hero Section */}
+      <section className="relative overflow-hidden px-6 sm:px-8 lg:px-12 py-24 sm:py-32">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gold-400/10 blur-[128px]" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-purple-400/10 blur-[128px]" />
+        </div>
 
-      {/* Main Architectural Body */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16 sm:space-y-24">
-        {/* Core All-in-One Horoscope & Kundli Hub */}
-        <section id="horoscope-kundli-hub" className="scroll-mt-20">
-          <AstrologyHoroscopeKundliHub />
-        </section>
+        <div className="max-w-5xl mx-auto text-center">
+          <span className="kicker inline-block mb-4">
+            Pillar I • Classical Astrology
+          </span>
+          <h1 className="cormorant text-3xl sm:text-5xl lg:text-6xl font-light text-soft tracking-tight leading-tight mb-6">
+            Celestial Geometry &amp;<br />
+            <span className="italic text-gold-300">The Architecture of Fate</span>
+          </h1>
+          <p className="inter text-base sm:text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+            Before astrology became tabloid fortune-telling, it was the supreme mathematical science of antiquity — the Hermetic language through which revolving planetary spheres projected archetype, temperament, and Kairos into the mortal realm.
+          </p>
 
-        {/* Subsection 1: Natal Blueprint & Cardinal Angles */}
-        <SubsectionCard
-          id="natal-angles"
-          title="The Natal Blueprint & Cardinal Angles"
-          tagline="The Quadripartite Cross of Incarnation"
-          icon={Compass}
-          layoutVariant="split"
-          paragraphs={[
-            "At the precise moment of an individual's first independent breath, the eastern horizon severs the celestial vault in two. This rising degree—the Ascendant or Horoskopos—constitutes the geometric threshold where abstract potential crystallizes into a corporeal vessel.",
-            "Across from it lies the Descendant, framing the crucible of the other, while the Midheaven (Medium Coeli) marks the blazing noon of vocational legacy and the Imum Coeli plunges into ancestral root-soil. These four angles do not merely indicate directions; they form the foundational tension-cross of human psychological development.",
-            "Planets placed within five degrees of these angular cusps wield disproportionate influence across the lifetime, acting as primary conduits through which the soul’s fundamental script unfolds.",
-          ]}
-          metadataList={[
-            { label: 'Ascendant (ASC)', value: 'Horoskopos • Dawn of Bodily Form' },
-            { label: 'Midheaven (MC)', value: 'Medium Coeli • Zenith of Authority' },
-            { label: 'Descendant (DSC)', value: 'Dysis • Relational Crucible & Shadow' },
-            { label: 'Imum Coeli (IC)', value: 'Subterranean • Ancestral Root & Crypt' },
-          ]}
-          quote={{
-            text: 'The angles are the hinges upon which the door of mortal destiny turns. What touches them cannot remain hidden.',
-            source: 'Vettius Valens, Anthologies (Book II)',
-          }}
-          keyTakeaway="The four angles anchor celestial energy directly into somatic embodiment and social consequence."
-          themeConfig={cardTheme}
-        />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="#planetary-hours"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+            >
+              Planetary Hour Calculator
+              <Compass className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/freekundli"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:border-gold-strong transition-colors"
+            >
+              Calculate Your Kundli
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-        {/* Memorable Moment: Classical Planetary Hour Dial */}
-        <section className="scroll-mt-20">
-          <PlanetaryHoursDial />
-        </section>
-
-        {/* Subsection 2: Electional & Talismanic Timing */}
-        <SubsectionCard
-          id="electional-timing"
-          title="Electional & Talismanic Timing"
-          tagline="The Science of Seizing Celestial Kairos"
-          icon={Clock}
-          layoutVariant="specimen"
-          paragraphs={[
-            "Electional astrology (Katarchic Astrology) operates upon the Hermetic premise that time is qualitative rather than merely quantitative. Every moment possesses an astronomical DNA, populated by planetary dignities, lunar mansions, and angular configurations that either bless or abort an undertaking.",
-            "In talismanic consecration, the practitioner does not wait passively for fortune. By electing an exact moment wherein a target planet resides in its domicile or exaltation, situated on the Midheaven and free from the combustible glare of the Sun, the planetary virtue is captured and affixed into sympathetic metals and stones.",
-            "The calculation of unequal planetary hours—dividing daylight into twelve solar portions and darkness into twelve nocturnal portions—provides the micro-temporal window required for energetic alignment.",
-          ]}
-          metadataList={[
-            { label: 'Temporal Measure', value: 'Unequal Diurnal / Nocturnal Hours' },
-            { label: 'Essential Dignity Check', value: 'Domicile, Exaltation & Triplicity' },
-            { label: 'Talismanic Substrate', value: 'Planetary Sympathetic Metals' },
-            { label: 'Lunar Factor', value: '28 Mansions of the Moon (Al-Manazil)' },
-          ]}
-          keyTakeaway="A talisman formed without rigorous astronomical election is mere dead stone; imbued at the celestial zenith, it vibrates with cosmic authority."
-          themeConfig={cardTheme}
-        />
-
-        {/* Subsection 3: Mundane Cycles & Synastry */}
-        <SubsectionCard
-          id="mundane-synastry"
-          title="Mundane Ingresses & Synastry Cycles"
-          tagline="The Tapestry of Civilizational Epochs and Relational Alchemy"
-          icon={Star}
-          layoutVariant="editorial"
-          paragraphs={[
-            "History does not unfold in chaotic randomness. Through the lens of mundane astrology, human civilization moves in grand rhythmic pulses orchestrated by the Great Conjunctions of Jupiter and Saturn. Shifting across the elemental triplicities—Fire, Earth, Air, and Water—every two centuries, these celestial congresses inaugurate major cultural, theological, and technological revolutions.",
-            "When two individuals encounter one another, their respective natal blueprints create an electromagnetic interference pattern known as synastry. Planetary aspects between charts reveal why certain souls ignite instant recognition, while others generate persistent friction designed to burn away developmental dross.",
-            "In composite charts, the midpoints of both partners merge to birth a third, independent organism—the relationship itself—with its own destiny, developmental crisis points, and teleological purpose in the world.",
-          ]}
-          quote={{
-            text: 'When Saturn meets Jupiter in the subtle Air triplicity, the foundations of iron and stone dissolve, giving birth to an era of disembodied knowledge and ethereal communion.',
-            source: 'Abu Ma’shar, On the Great Conjunctions',
-          }}
-          keyTakeaway="Every intimate relationship is an autonomous spiritual entity whose birth chart is the harmonic midpoint of two individual destinies."
-          themeConfig={cardTheme}
-        />
-
-        {/* Interactive Explorer Widget: Septenary Planetarium */}
-        <section id="explorer" className="scroll-mt-20">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-[#D4AF37]">
-              Interactive Celestial Apparatus
+      {/* Classical Pillars Grid */}
+      <section className="px-6 sm:px-8 lg:px-12 py-24 border-y border-gold-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="kicker inline-block mb-4">
+              Foundations
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-stone-100 mt-1">
-              The Seven Classical Spheres
+            <h2 className="cormorant text-3xl sm:text-4xl font-light text-soft mb-4 tracking-tight">
+              The Classical Foundations
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-stone-300 leading-relaxed">
-              Select any of the ancient septenary rulers to inspect its planetary metal, nature, diurnal/nocturnal dignity, and talismanic office in Hermetic cosmology.
+            <p className="inter text-sm text-slate-500 font-light max-w-2xl mx-auto leading-relaxed">
+              Natal blueprints, cardinal angles, electional timing, and synastry — each a complete lineage protocol.
             </p>
           </div>
 
-          <PillarExplorer pillar="astrology" themeConfig={explorerTheme} />
-        </section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'Natal Blueprint & Cardinal Angles',
+                tagline: 'The Quadripartite Cross of Incarnation',
+                description:
+                  'At the precise moment of first independent breath, the eastern horizon severs the celestial vault in two. The Ascendant, Descendant, Midheaven, and Imum Coeli form the foundational tension-cross of human psychological development.',
+                icon: Compass,
+              },
+              {
+                title: 'Electional & Talismanic Timing',
+                tagline: 'The Science of Seizing Celestial Kairos',
+                description:
+                  'Every moment possesses an astronomical DNA. By electing an exact moment wherein a target planet resides in its domicile or exaltation, the planetary virtue is captured and affixed into sympathetic metals and stones.',
+                icon: Clock,
+              },
+              {
+                title: 'Synastry & Relational Alchemy',
+                tagline: 'The Tapestry of Two Destinies',
+                description:
+                  'When two natal blueprints meet, they create an electromagnetic interference pattern — synastry. Planetary aspects reveal why certain souls ignite instant recognition while others generate friction designed to burn away dross.',
+                icon: ArrowRight,
+              },
+            ].map((item, idx) => (
+              <article
+                key={item.title}
+                className="glass-panel rounded-2xl p-8 border-gold-muted hover:border-gold-strong transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-full bg-gold-300/10 flex items-center justify-center mb-6 group-hover:bg-gold-300 group-hover:text-ink-950 transition-colors">
+                  <item.icon className="w-5 h-5 text-gold-300 group-hover:text-ink-950 transition-colors" />
+                </div>
+                <h3 className="cormorant text-xl font-light text-soft mb-3 tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="inter text-xs text-slate-500 font-light uppercase tracking-wider mb-6">
+                  {item.tagline}
+                </p>
+                <p className="inter text-sm text-slate-500 font-light leading-relaxed mb-6">
+                  {item.description}
+                </p>
+                <Link
+                  href="/learn"
+                  className="inter text-[10px] font-bold uppercase tracking-wider text-gold-400 hover:text-gold-300 inline-flex items-center gap-1 transition-colors"
+                >
+                  Explore
+                  <span className="w-3 h-3 group-hover:translate-x-1 transition-transform">{'→'}</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        {/* Sacred Consultation / Inquiry Form */}
-        <InquiryForm
-          pillar="astrology"
-          title="Commission an Astrological Synthesis"
-          subtitle="Submit your natal query, electional timing request, or talismanic blueprint petition to receive an authentic Hermetic reading."
-          topicOptions={[
-            { label: 'Natal Blueprint & Life Purpose Synthesis', value: 'Natal Blueprint & Cardinal Angles' },
-            { label: 'Electional Timing for Marriage / Enterprise', value: 'Electional Timing & Kairos' },
-            { label: 'Planetary Talisman Consecration Blueprint', value: 'Talismanic Celestial Consecration' },
-            { label: 'Synastry & Interpersonal Aspect Analysis', value: 'Synastry & Composite Analysis' },
-          ]}
-          themeConfig={formTheme}
-        />
-      </main>
-
-      {/* Sanctuary Footer Navigation */}
-      <footer className="mt-auto border-t border-amber-200/60 dark:border-[#1E3E62]/60 bg-white/60 dark:bg-[#060B12]/80 py-10 px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-4">
-          <p className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-stone-400">
-            Arcana & Aether Sanctuary Pillars
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold">
-            <span className="text-amber-600 dark:text-[#D4AF37] border-b-2 border-current pb-0.5">
-              I. Astrology
+      {/* Planetary Hours Calculator */}
+      <section id="planetary-hours" className="px-6 sm:px-8 lg:px-12 py-24">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="kicker inline-block mb-4">
+              Hermetic Chronos
             </span>
-            <Link href="/tantra" className="text-slate-600 dark:text-stone-300 hover:text-red-600 transition-colors">
-              II. Tantra
-            </Link>
-            <Link href="/demonology" className="text-slate-600 dark:text-stone-300 hover:text-stone-400 transition-colors">
-              III. Demonology
-            </Link>
-            <Link href="/hoodoo" className="text-slate-600 dark:text-stone-300 hover:text-amber-800 transition-colors">
-              IV. Hoodoo
-            </Link>
-            <Link href="/spiritual-items" className="text-slate-600 dark:text-stone-300 hover:text-emerald-600 transition-colors">
-              V. Spiritual Items
-            </Link>
-            <Link href="/free-meditations" className="text-slate-600 dark:text-stone-300 hover:text-purple-600 transition-colors">
-              VI. Free Meditations
+            <h2 className="cormorant text-3xl sm:text-4xl font-light text-soft mb-4 tracking-tight">
+              Classical Planetary Hour Calculator
+            </h2>
+            <p className="inter text-sm text-slate-500 font-light max-w-2xl mx-auto leading-relaxed">
+              Calculate the exact classical planetary intelligence governing any temporal window per the Chaldean sequence.
+            </p>
+          </div>
+
+          <div className="glass-panel rounded-2xl overflow-hidden border-gold-muted">
+            <PlanetaryHoursDial />
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-6 sm:px-8 lg:px-12 py-24">
+        <div className="max-w-3xl mx-auto">
+          <div className="glass-panel-strong rounded-2xl p-8 sm:p-12 text-center border-gold-muted">
+            <h2 className="cormorant text-2xl sm:text-3xl font-light text-soft mb-4 tracking-tight">
+              Commission an Astrological Synthesis
+            </h2>
+            <p className="inter text-sm text-slate-500 font-light mb-8 leading-relaxed">
+              Submit your natal query, electional timing request, or talismanic blueprint petition to receive an authentic Hermetic reading.
+            </p>
+            <Link
+              href="/learn"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+            >
+              Book a Consultation
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <p className="text-xs text-slate-500 dark:text-stone-500 pt-4">
-            Vedic & Hermetic Astrological Engine. All calculations strictly aligned with Ptolemaic dignities and Swiss Ephemeris precision.
-          </p>
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

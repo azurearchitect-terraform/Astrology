@@ -1,203 +1,166 @@
 import React from 'react';
 import Link from 'next/link';
-import {
-  Sparkles,
-  Headphones,
-  Wind,
-  Heart,
-  Moon,
-  Sun,
-  Shield,
-  Compass,
-} from 'lucide-react';
-import Navbar from '../../components/Navbar';
-import PillarHero from '../../components/sanctuary/PillarHero';
-import SubsectionCard from '../../components/sanctuary/SubsectionCard';
-import InquiryForm from '../../components/sanctuary/InquiryForm';
+import { Headphones, Sparkles, Wind, Moon, ArrowRight } from 'lucide-react';
+import Navbar from '../../components/layout/navbar';
 import MeditationChamber from './MeditationChamber';
 
 export const metadata = {
-  title: 'Free Meditations Sanctuary | 432 Hz Sound Bath, Pranayama & Yoga Nidra',
-  description:
-    'Free authentic guided meditations, interactive 432 Hz browser sound bath, animated pranayama breathwork visualizer, and ancient mindfulness protocols.',
+  title: 'Free Meditations | 432 Hz Sound Bath, Pranayama & Yoga Nidra — TattvaSangam',
+  description: 'Free authentic guided meditations, interactive 432 Hz sound bath, animated pranayama visualizer, and contemplative practices.',
 };
 
 export default function FreeMeditationsPage() {
-  const themeConfig = {
-    badgeBg: 'bg-purple-100/90 dark:bg-[#130C26]/60',
-    badgeText: 'text-purple-900 dark:text-[#9D72FF]',
-    badgeBorder: 'border-purple-300/80 dark:border-[#9D72FF]/40',
-    accentGradient:
-      'from-purple-700 via-[#9D72FF] to-cyan-500 dark:from-[#9D72FF] dark:via-[#38BDF8] dark:to-purple-300',
-    quoteBorder: 'border-purple-300 dark:border-[#9D72FF]/40',
-    quoteBg: 'bg-white/80 dark:bg-[#130C26]/70',
-    primaryBtnBg: 'bg-purple-700 dark:bg-[#9D72FF]',
-    primaryBtnHover: 'hover:bg-purple-800 dark:hover:bg-purple-400',
-    primaryBtnText: 'text-white dark:text-[#080512]',
-    secondaryBtnBorder: 'border-purple-300 dark:border-[#9D72FF]/40',
-    secondaryBtnHover: 'hover:bg-purple-100/60 dark:hover:bg-[#130C26]/50',
-    ambientGlow: 'bg-purple-500/20 dark:bg-[#9D72FF]/20',
-  };
-
-  const cardTheme = {
-    accentBorder: 'border-purple-200/80 dark:border-[#130C26]/80',
-    accentBg: 'bg-white/70 dark:bg-[#080512]/50',
-    accentText: 'text-purple-800 dark:text-[#9D72FF]',
-    iconBg: 'bg-purple-100/90 dark:bg-[#130C26]/60',
-    iconColor: 'text-purple-700 dark:text-[#9D72FF]',
-  };
-
-  const formTheme = {
-    formBg: 'bg-white/80 dark:bg-[#130C26]/70',
-    formBorder: 'border-purple-300/80 dark:border-[#9D72FF]/40',
-    accentBtnBg: 'bg-purple-700 dark:bg-[#9D72FF]',
-    accentBtnHover: 'hover:bg-purple-800 dark:hover:bg-purple-400',
-    accentBtnText: 'text-white dark:text-[#080512]',
-    focusRing: 'focus:ring-purple-500 dark:focus:ring-[#9D72FF]',
-  };
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9F8FC] dark:bg-[#080512] text-slate-900 dark:text-[#F0F2FA] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#080B18] text-[#F1E9D8] font-sans antialiased selection:bg-gold-400 selection:text-ink-950">
       <Navbar />
 
-      {/* Pillar Hero */}
-      <PillarHero
-        pillarId="free-meditations"
-        traditionBadge="Pillar VI • Sacred Sound, Pranayama & Mind Stillness"
-        badgeIcon={Headphones}
-        title="Pranic Stillness &"
-        titleAccent="The Inner Sanctuary"
-        leadParagraph="True meditation is not the violent suppression of thought, but the effortless dissolution of the false observer into unconditioned luminous awareness. Access free harmonic 432 Hz sound baths, pranic breathwork visualizers, and classical contemplative lineages freely available to all seekers."
-        citationText="When the five senses cease together with the discursive mind, and the intellect itself does not stir—that state the ancient sages call the supreme transition."
-        citationSource="Katha Upanishad II.3.10 & Vijnana Bhairava Tantra"
-        primaryCtaLabel="Enter Meditation Chamber"
-        primaryCtaHref="#chamber"
-        secondaryCtaLabel="Explore Neuro-Acoustics"
-        secondaryCtaHref="#neuro-acoustics"
-        themeConfig={themeConfig}
-      />
-
-      {/* Main Architectural Body */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-16 sm:space-y-24">
-        {/* Core Interactive Sound Bath & Breathwork Chamber */}
-        <section id="chamber" className="scroll-mt-20">
-          <MeditationChamber />
-        </section>
-
-        {/* Subsection 1: Neuro-Acoustics of 432 Hz */}
-        <SubsectionCard
-          id="neuro-acoustics"
-          title="The Neuro-Acoustics of 432 Hz and Solfeggio Resonance"
-          tagline="Harmonic Geometry in Pure Vibrational Physics"
-          icon={Sparkles}
-          layoutVariant="split"
-          paragraphs={[
-            "Modern concert pitch was standardized to A=440 Hz in the mid-20th century, creating an aggressive, brilliant tension designed for large orchestral halls. In contrast, classical acoustic traditions (from Verdi to Himalayan sound healers) calibrated instruments to A=432 Hz.",
-            "432 Hz mathematically mirrors the golden ratio (Phi) and the organic frequencies found in natural water molecular clustering. When acoustic waves at 432 Hz reach the cochlea, they stimulate the vagus nerve, prompting a rapid shift from sympathetic fight-or-flight into parasympathetic rest-and-digest.",
-            "Solfeggio frequencies—such as 528 Hz (the 'Miracle Tone') and 639 Hz (Interpersonal Coherence)—generate coherent cymatic geometries that calm erratic neural oscillations into steady alpha and theta brainwave rhythms.",
-          ]}
-          metadataList={[
-            { label: 'Fundamental Tuning', value: 'A = 432 Hz (Natural Solfeggio)' },
-            { label: 'Brainwave Target', value: 'Theta (4–8 Hz) & Alpha (8–12 Hz)' },
-            { label: 'Vagal Activation', value: 'Parasympathetic Heart Coherence' },
-            { label: 'Harmonic Relationship', value: 'Pythagorean Just Intonation' },
-          ]}
-          quote={{
-            text: 'If you wish to understand the secrets of the Universe, think in terms of energy, frequency, and vibration.',
-            source: 'Nikola Tesla & The Principles of Nada Yoga',
-          }}
-          keyTakeaway="Sound is acoustic medicine. Choosing coherent harmonic frequencies resets nervous system exhaustion at a cellular level."
-          themeConfig={cardTheme}
-        />
-
-        {/* Subsection 2: Pranayama Bio-Hacking */}
-        <SubsectionCard
-          id="pranayama-science"
-          title="Pranayama: The Bridge Between Somatic and Subtle"
-          tagline="Conscious Breath Regulation as the Master Switch of Consciousness"
-          icon={Wind}
-          layoutVariant="specimen"
-          paragraphs={[
-            "The ancient texts of Hatha Yoga proclaim: 'Chale Vate Chalam Chittam'—as the breath wavers, so wavers the mind. Conversely, when breath achieves steady symmetry, mental distraction ceases without struggle.",
-            "Box Breathing (Sama Vritti) creates equal-interval pressure cycles across the thoracic diaphragm, instantly stabilizing heart rate variability during acute crisis or mental fatigue.",
-            "Alternate Nostril Breathing (Nadi Shodhana) balances hemisphericity in the prefrontal cortex by shifting blood flow across the left (Ida / cooling / receptive) and right (Pingala / solar / active) autonomic channels.",
-          ]}
-          metadataList={[
-            { label: 'Inhalation (Puraka)', value: 'Absorption of Vital Solar Prana' },
-            { label: 'Retention (Kumbhaka)', value: 'Stillness at the Axis of Being' },
-            { label: 'Exhalation (Rechaka)', value: 'Release of Subconscious Waste & Apana' },
-            { label: 'Neurological Impact', value: 'Increased Heart Rate Variability (HRV)' },
-          ]}
-          keyTakeaway="Control the rhythm of breath, and emotional turbulence can no longer commandeer your physiology."
-          themeConfig={cardTheme}
-        />
-
-        {/* Subsection 3: Yoga Nidra Conscious Sleep */}
-        <SubsectionCard
-          id="yoga-nidra-depth"
-          title="Yoga Nidra: The Borderland of Theta Healing"
-          tagline="Systematic Dissolution of Deep Psychosomatic Conditioning"
-          icon={Moon}
-          layoutVariant="editorial"
-          paragraphs={[
-            "Developed from ancient Nyasa rituals by Swami Satyananda Saraswati, Yoga Nidra translates to 'yogic sleep.' It is not passive napping; it is an awakened dreamless state wherein the physical body sleeps while conscious awareness remains luminously alert.",
-            "During a 20-minute cycle of Yoga Nidra, brainwaves cycle down into slow delta and theta patterns equivalent to three hours of deep restorative sleep. In this hyper-receptive theta gateway, deep-seated emotional wounds, chronic muscular tension patterns, and traumatic impressions (Samskaras) spontaneously unravel.",
-            "The practice centers around planting a Sankalpa—a seed of deep spiritual intention—directly into the fertile subconscious soil, bypassing the cynical analytical defenses of the surface ego.",
-          ]}
-          quote={{
-            text: 'Yoga Nidra is not a relaxation technique; it is a profound journey of self-discovery where you realize you are not the body, nor the turbulent mind, but the witness of both.',
-            source: 'Swami Satyananda Saraswati, Yoga Nidra',
-          }}
-          keyTakeaway="Twenty minutes of conscious surrender in Yoga Nidra restores bio-energetic vitality far more deeply than restless sleep."
-          themeConfig={cardTheme}
-        />
-
-        {/* Meditation Circle / Guidance Form */}
-        <InquiryForm
-          pillar="free-meditations"
-          title="Join Our Free Silent Meditation Circle"
-          subtitle="Receive weekly guided audio transmissions, live full moon meditation invites, and answers to your personal contemplative practice."
-          topicOptions={[
-            { label: 'Weekly Live Guided Audio Transmissions', value: 'Live Meditation Circle' },
-            { label: 'Pranayama & Breathwork Technique Guidance', value: 'Breathwork Practice Consultation' },
-            { label: 'Yoga Nidra & Somatic Rest Protocols', value: 'Yoga Nidra Protocols' },
-            { label: 'Sound Healing & Solfeggio Frequency Inquiries', value: 'Neuro-Acoustics & Sound Bath' },
-          ]}
-          themeConfig={formTheme}
-        />
-      </main>
-
-      {/* Sanctuary Footer Navigation */}
-      <footer className="mt-auto border-t border-purple-200/60 dark:border-purple-900/60 bg-white/60 dark:bg-[#080512]/90 py-10 px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-4">
-          <p className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-stone-400">
-            Arcana & Aether Sanctuary Pillars
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-semibold">
-            <Link href="/astrology" className="text-slate-600 dark:text-stone-300 hover:text-amber-600 transition-colors">
-              I. Astrology
-            </Link>
-            <Link href="/tantra" className="text-slate-600 dark:text-stone-300 hover:text-red-600 transition-colors">
-              II. Tantra
-            </Link>
-            <Link href="/demonology" className="text-slate-600 dark:text-stone-300 hover:text-stone-400 transition-colors">
-              III. Demonology
-            </Link>
-            <Link href="/hoodoo" className="text-slate-600 dark:text-stone-300 hover:text-amber-800 transition-colors">
-              IV. Hoodoo
-            </Link>
-            <Link href="/spiritual-items" className="text-slate-600 dark:text-stone-300 hover:text-emerald-600 transition-colors">
-              V. Spiritual Items
-            </Link>
-            <span className="text-purple-700 dark:text-[#9D72FF] border-b-2 border-current pb-0.5">
-              VI. Free Meditations
-            </span>
-          </div>
-          <p className="text-xs text-slate-500 dark:text-stone-500 pt-4">
-            Completely free open sanctuary. Zero paywalls, zero advertisements. Dedicated to the cultivation of global peace and mental clarity.
-          </p>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden px-6 sm:px-8 lg:px-12 py-24 sm:py-32">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-purple-400/10 blur-[128px]" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-stone-800/10 blur-[128px]" />
         </div>
-      </footer>
+
+        <div className="max-w-5xl mx-auto text-center">
+          <span className="kicker inline-block mb-4">
+            Pillar VI • Sacred Sound & Pranayama
+          </span>
+          <h1 className="cormorant text-3xl sm:text-5xl lg:text-6xl font-light text-soft tracking-tight leading-tight mb-6">
+            Pranic Stillness &amp;<br />
+            <span className="italic text-gold-300">The Inner Sanctuary</span>
+          </h1>
+          <p className="inter text-base sm:text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+            True meditation is not the violent suppression of thought, but the effortless dissolution of the false observer into unconditioned luminous awareness. Access free harmonic 432 Hz sound baths, pranic breathwork visualizers, and classical contemplative lineages.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="#chamber"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+            >
+              Enter Meditation Chamber
+              <Headphones className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/learn"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-gold-muted bg-transparent text-slate-400 inter text-xs font-medium uppercase tracking-wider hover:text-gold-300 hover:border-gold-strong transition-colors"
+            >
+              Explore Neuro-Acoustics
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Meditation Foundations Grid */}
+      <section className="px-6 sm:px-8 lg:px-12 py-24 border-y border-gold-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <span className="kicker inline-block mb-4">
+              Contemplative Protocols
+            </span>
+            <h2 className="cormorant text-3xl sm:text-4xl font-light text-soft mb-4 tracking-tight">
+              The Meditative Foundations
+            </h2>
+            <p className="inter text-sm text-slate-500 font-light max-w-2xl mx-auto leading-relaxed">
+              432 Hz neuro-acoustics, pranayama bio-hacking, and Yoga Nidra theta healing.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: '432 Hz Neuro-Acoustics',
+                tagline: 'Harmonic Geometry in Vibrational Physics',
+                description:
+                  'Classical acoustic calibration to A=432 Hz stimulates the vagus nerve, prompting a shift from sympathetic fight-or-flight into parasympathetic rest-and-digest. Solfeggio tones calm erratic neural oscillations into alpha and theta rhythms.',
+                icon: Sparkles,
+              },
+              {
+                title: 'Pranayama Bio-Hacking',
+                tagline: 'Conscious Breath as Master Switch',
+                description:
+                  'Box breathing (Sama Vritti) stabilizes heart rate variability during crisis. Alternate nostril breathing balances hemisphericity across the left (cooling/receptive) and right (solar/active) autonomic channels.',
+                icon: Wind,
+              },
+              {
+                title: 'Yoga Nidra Theta Healing',
+                tagline: 'Conscious Sleep at the Borderland',
+                description:
+                  'Yoga Nidra is an awakened dreamless state where the body sleeps while awareness remains luminously alert. Twenty minutes equals three hours of deep restorative sleep, unraveling deep psychosomatic conditioning.',
+                icon: Moon,
+              },
+            ].map((item, idx) => (
+              <article
+                key={item.title}
+                className="glass-panel rounded-2xl p-8 border-gold-muted hover:border-gold-strong transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-full bg-purple-400/10 flex items-center justify-center mb-6 group-hover:bg-purple-400 group-hover:text-ink-950 transition-colors">
+                  <item.icon className="w-5 h-5 text-purple-400 group-hover:text-ink-950 transition-colors" />
+                </div>
+                <h3 className="cormorant text-xl font-light text-soft mb-3 tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="inter text-xs text-slate-500 font-light uppercase tracking-wider mb-6">
+                  {item.tagline}
+                </p>
+                <p className="inter text-sm text-slate-500 font-light leading-relaxed mb-6">
+                  {item.description}
+                </p>
+                <Link
+                  href="/learn"
+                  className="inter text-[10px] font-bold uppercase tracking-wider text-gold-400 hover:text-gold-300 inline-flex items-center gap-1 transition-colors"
+                >
+                  Explore
+                  <span className="w-3 h-3 group-hover:translate-x-1 transition-transform">{'→'}</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Meditation Chamber */}
+      <section id="chamber" className="px-6 sm:px-8 lg:px-12 py-24">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="kicker inline-block mb-4">
+              Interactive Chamber
+            </span>
+            <h2 className="cormorant text-3xl sm:text-4xl font-light text-soft mb-4 tracking-tight">
+              Meditation Chamber
+            </h2>
+            <p className="inter text-sm text-slate-500 font-light max-w-2xl mx-auto leading-relaxed">
+              Interactive 432 Hz sound bath, animated pranayama visualizer, and contemplative practices freely available to all seekers.
+            </p>
+          </div>
+
+          <div className="glass-panel rounded-2xl overflow-hidden border-gold-muted flex justify-center py-12">
+            <MeditationChamber />
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-6 sm:px-8 lg:px-12 py-24">
+        <div className="max-w-3xl mx-auto">
+          <div className="glass-panel-strong rounded-2xl p-8 sm:p-12 text-center border-gold-muted">
+            <h2 className="cormorant text-2xl sm:text-3xl font-light text-soft mb-4 tracking-tight">
+              Join the Silent Circle
+            </h2>
+            <p className="inter text-sm text-slate-500 font-light mb-8 leading-relaxed">
+              Receive weekly guided audio transmissions, live full moon meditation invites, and answers to your personal contemplative practice.
+            </p>
+            <Link
+              href="/learn"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl border border-gold-strong bg-transparent text-gold-300 inter text-xs font-medium uppercase tracking-wider hover:bg-gold-300 hover:text-ink-950 transition-colors shadow-luxury hover:shadow-luxury-hover"
+            >
+              Join the Circle
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
