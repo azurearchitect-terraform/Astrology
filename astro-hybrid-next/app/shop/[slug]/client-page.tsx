@@ -27,12 +27,11 @@ export default function ProductDetailClient({
 }: {
   params: { slug: string };
 }) {
-  const { findProduct, addToCart, cartItemCount } = useShop();
+  const { findProduct, addToCart, cartItemCount, currency, setCurrency } = useShop();
   const [product, setProduct] = useState<ShopProduct | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [addedToast, setAddedToast] = useState(false);
-  const [currency, setCurrency] = React.useState<'inr' | 'usd'>('inr');
 
   useEffect(() => {
     const prod = findProduct(params.slug);
@@ -127,28 +126,14 @@ export default function ProductDetailClient({
                 </span>
               </div>
 
-              <div className="flex gap-2 mb-8">
-                <button
-                  onClick={() => setCurrency('inr')}
-                  className={`currency-btn rounded border border-gold-muted text-xs font-medium uppercase tracking-widest px-3 py-1.5 transition-all duration-300 ${
-                    currency === 'inr'
-                      ? 'border-gold-strong text-gold-300 bg-gold-300/10'
-                      : 'text-slate-500 hover:text-gold-300 hover:border-gold-strong'
-                  }`}
-                >
-                  INR
-                </button>
-                <button
-                  onClick={() => setCurrency('usd')}
-                  className={`currency-btn rounded border border-gold-muted text-xs font-medium uppercase tracking-widest px-3 py-1.5 transition-all duration-300 ${
-                    currency === 'usd'
-                      ? 'border-gold-strong text-gold-300 bg-gold-300/10'
-                      : 'text-slate-500 hover:text-gold-300 hover:border-gold-strong'
-                  }`}
-                >
-                  USD
-                </button>
-              </div>
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as 'inr' | 'usd')}
+                className="text-xs font-medium uppercase tracking-widest text-slate-400 bg-transparent border-none focus:ring-0 cursor-pointer hover:text-gold-300 transition-colors appearance-none"
+              >
+                <option value="inr">INR</option>
+                <option value="usd">USD</option>
+              </select>
 
               <p className="inter text-sm text-slate-400 font-light leading-relaxed">
                 {product.shortDescription}

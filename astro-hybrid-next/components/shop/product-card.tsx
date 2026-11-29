@@ -19,7 +19,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useShop();
+  const { addToCart, currency } = useShop();
   const [added, setAdded] = React.useState(false);
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -54,7 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </h3>
         <div className="mt-auto pt-4 border-t border-gold-soft/50 flex items-baseline gap-2">
           <span className="cormorant text-lg font-medium text-soft">
-            {formatPrice(product.priceInr, product.priceUsd)}
+            {formatPrice(product.priceInr, product.priceUsd, currency)}
           </span>
         </div>
       </div>

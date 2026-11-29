@@ -14,9 +14,10 @@ export default function CartPageClient() {
     clearCart,
     cartTotalInr,
     cartTotalUsd,
+    currency,
+    setCurrency,
   } = useShop();
   const [checkingOut, setCheckingOut] = useState(false);
-  const [currency, setCurrency] = React.useState<'inr' | 'usd'>('inr');
 
   const handleCheckout = async () => {
     if (cart.length === 0) return;
@@ -86,29 +87,15 @@ export default function CartPageClient() {
             </div>
           ) : (
             <>
-              {/* Currency Toggle */}
-              <div className="flex gap-2 mb-8">
-                <button
-                  onClick={() => setCurrency('inr')}
-                  className={`currency-btn rounded border border-gold-muted text-xs font-medium uppercase tracking-widest px-3 py-1.5 transition-all duration-300 ${
-                    currency === 'inr'
-                      ? 'border-gold-strong text-gold-300 bg-gold-300/10'
-                      : 'text-slate-500 hover:text-gold-300 hover:border-gold-strong'
-                  }`}
-                >
-                  INR
-                </button>
-                <button
-                  onClick={() => setCurrency('usd')}
-                  className={`currency-btn rounded border border-gold-muted text-xs font-medium uppercase tracking-widest px-3 py-1.5 transition-all duration-300 ${
-                    currency === 'usd'
-                      ? 'border-gold-strong text-gold-300 bg-gold-300/10'
-                      : 'text-slate-500 hover:text-gold-300 hover:border-gold-strong'
-                  }`}
-                >
-                  USD
-                </button>
-              </div>
+              {/* Currency Dropdown */}
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as 'inr' | 'usd')}
+                className="text-xs font-medium uppercase tracking-widest text-slate-400 bg-transparent border-none focus:ring-0 cursor-pointer hover:text-gold-300 transition-colors appearance-none"
+              >
+                <option value="inr">INR</option>
+                <option value="usd">USD</option>
+              </select>
 
               {/* Cart Items */}
               <div className="space-y-6 mb-16">

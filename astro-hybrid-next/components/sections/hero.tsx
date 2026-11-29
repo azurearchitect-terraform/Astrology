@@ -13,57 +13,6 @@ export default function HeroSection() {
         <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-gold-300/15 blur-[96px]" />
       </div>
 
-      {/* SVG Sacred Lotus / Mandala behind the words — CSS-generated, no copyright */}
-      <div className="relative z-0 w-full max-w-5xl mx-auto px-6">
-        <svg
-          className="w-full max-w-[700px] h-auto mx-auto opacity-60 sm:opacity-40 pointer-events-none"
-          viewBox="0 0 800 800"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <radialGradient id="lotusGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#D4B477" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#080B18" stopOpacity="0" />
-            </radialGradient>
-            <filter id="lotusBlur" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="8" />
-            </filter>
-          </defs>
-
-          {/* Outer gold circle */}
-          <circle cx="400" cy="400" r="320" fill="none" stroke="rgba(212, 180, 119, 0.25)" strokeWidth="2" />
-
-          {/* Inner geometric star triangles */}
-          <polygon
-            points="400,80 757,620 43,620"
-            fill="none"
-            stroke="rgba(212, 180, 119, 0.15)"
-            strokeWidth="1.5"
-          />
-          <polygon
-            points="400,720 43,180 757,180"
-            fill="none"
-            stroke="rgba(212, 180, 119, 0.15)"
-            strokeWidth="1.5"
-          />
-
-          {/* Lotus petals */}
-          <g fill="none" stroke="rgba(212, 180, 119, 0.35)" strokeWidth="3">
-            <path d="M400,120 Q440,200 400,340 Q360,200 400,120" />
-            <path d="M400,680 Q440,600 400,460 Q360,600 400,680" />
-            <path d="M120,400 Q200,440 340,400 Q200,360 120,400" />
-            <path d="M680,400 Q600,440 460,400 Q600,360 680,400" />
-            <path d="M400,120 Q320,180 260,400 Q320,620 400,680" />
-            <path d="M400,120 Q480,180 540,400 Q480,620 400,680" />
-          </g>
-
-          {/* Central flame / lotus core */}
-          <circle cx="400" cy="400" r="40" fill="url(#lotusGlow)" filter="url(#lotusBlur)" />
-          <circle cx="400" cy="400" r="20" fill="#F5E7B2" />
-          <circle cx="400" cy="400" r="8" fill="#FFFFFF" />
-        </svg>
-      </div>
-
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <span className="kicker inline-block mb-4">
           TattvaSangam

@@ -8,6 +8,7 @@ import React, {
   useCallback,
   ReactNode,
 } from 'react';
+import { Currency } from '../lib/currency';
 
 export interface ShopProduct {
   id: string;
@@ -43,6 +44,8 @@ interface ShopContextType {
   cartTotalInr: number;
   cartTotalUsd: number;
   cartItemCount: number;
+  currency: Currency;
+  setCurrency: (currency: Currency) => void;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   findProduct: (slug: string) => ShopProduct | undefined;
@@ -163,6 +166,7 @@ const saveCart = (cart: CartItem[]) => {
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [products] = useState<ShopProduct[]>(MOCK_PRODUCTS);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [currency, setCurrency] = useState<Currency>('inr');
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
@@ -239,6 +243,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     cartTotalInr,
     cartTotalUsd,
     cartItemCount,
+    currency,
+    setCurrency,
     isCartOpen,
     setIsCartOpen,
     findProduct,

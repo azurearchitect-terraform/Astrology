@@ -2,31 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-
-interface CurrencyBtnProps {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}
-
-function CurrencyBtn({ label, active, onClick }: CurrencyBtnProps) {
-  return (
-    <button
-      onClick={onClick}
-      className={`currency-btn rounded border border-gold-muted text-xs font-medium uppercase tracking-widest px-3 py-1.5 transition-all duration-300 ${
-        active
-          ? 'border-gold-strong text-gold-300 bg-gold-500/10'
-          : 'text-slate-500 hover:text-gold-300 hover:border-gold-strong'
-      }`}
-    >
-      {label}
-    </button>
-  );
-}
+import { ChevronDown } from 'lucide-react';
+import { useShop } from '../../contexts/ShopContext';
+import { Currency } from '../../lib/currency';
 
 export default function Navbar() {
   const [isDark, setIsDark] = useState(true);
-  const [currency, setCurrency] = useState('inr');
+  const { currency, setCurrency } = useShop();
   const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
@@ -102,10 +84,17 @@ export default function Navbar() {
 
         {/* Header Utilities */}
         <div className="flex items-center gap-3">
-          {/* Currency Toggle (INR default) */}
-          <div className="hidden md:flex items-center gap-1.5 px-2 py-1.5 rounded border border-gold-muted bg-gold-300/10">
-            <CurrencyBtn label="USD" active={currency === 'usd'} onClick={() => setCurrency('usd')} />
-            <CurrencyBtn label="INR" active={currency === 'inr'} onClick={() => setCurrency('inr')} />
+          {/* Currency Dropdown */}
+          <div className="hidden md:flex items-center gap-2">
+            <select
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value as Currency)}
+              className="text-xs font-medium uppercase tracking-widest text-slate-400 bg-transparent border-none focus:ring-0 cursor-pointer hover:text-gold-300 transition-colors appearance-none"
+            >
+              <option value="inr">INR</option>
+              <option value="usd">USD</option>
+            </select>
+            <ChevronDown className="w-3 h-3 text-slate-500" />
           </div>
 
           {/* Cart Icon Only */}

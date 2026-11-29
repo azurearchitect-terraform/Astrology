@@ -23,7 +23,6 @@ export default function ShopPageClient() {
   const { products: contextProducts, addToCart } = useShop();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currency, setCurrency] = React.useState<'inr' | 'usd'>('inr');
   const [addedToast, setAddedToast] = useState<string | null>(null);
 
   useEffect(() => {
